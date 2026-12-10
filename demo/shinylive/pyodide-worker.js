@@ -1,4 +1,4 @@
-// Shinylive 0.10.12
+// Shinylive 0.11.0
 // Copyright 2026 Posit, PBC
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -97,8 +97,8 @@ var wr = Object.getOwnPropertyNames;
 var xr = Object.getPrototypeOf;
 var Er = Object.prototype.hasOwnProperty;
 var g = (r5, e) => () => (e || r5((e = { exports: {} }).exports, e), e.exports);
-var vr = (r5, e, t, s2) => {
-  if (e && typeof e == "object" || typeof e == "function") for (let n of wr(e)) !Er.call(r5, n) && n !== t && Et(r5, n, { get: () => e[n], enumerable: !(s2 = br(e, n)) || s2.enumerable });
+var vr = (r5, e, t, s) => {
+  if (e && typeof e == "object" || typeof e == "function") for (let n of wr(e)) !Er.call(r5, n) && n !== t && Et(r5, n, { get: () => e[n], enumerable: !(s = br(e, n)) || s.enumerable });
   return r5;
 };
 var vt = (r5, e, t) => (t = r5 != null ? gr(xr(r5)) : {}, vr(e || !r5 || !r5.__esModule ? Et(t, "default", { value: r5, enumerable: true }) : t, r5));
@@ -111,23 +111,23 @@ var fe = g((_2) => {
   _2.getUint64 = _2.getInt64 = _2.setInt64 = _2.setUint64 = _2.UINT32_MAX = void 0;
   _2.UINT32_MAX = 4294967295;
   function Wr(r5, e, t) {
-    let s2 = t / 4294967296, n = t;
-    r5.setUint32(e, s2), r5.setUint32(e + 4, n);
+    let s = t / 4294967296, n = t;
+    r5.setUint32(e, s), r5.setUint32(e + 4, n);
   }
   _2.setUint64 = Wr;
   function Ar(r5, e, t) {
-    let s2 = Math.floor(t / 4294967296), n = t;
-    r5.setUint32(e, s2), r5.setUint32(e + 4, n);
+    let s = Math.floor(t / 4294967296), n = t;
+    r5.setUint32(e, s), r5.setUint32(e + 4, n);
   }
   _2.setInt64 = Ar;
   function Dr(r5, e) {
-    let t = r5.getInt32(e), s2 = r5.getUint32(e + 4);
-    return t * 4294967296 + s2;
+    let t = r5.getInt32(e), s = r5.getUint32(e + 4);
+    return t * 4294967296 + s;
   }
   _2.getInt64 = Dr;
   function Or(r5, e) {
-    let t = r5.getUint32(e), s2 = r5.getUint32(e + 4);
-    return t * 4294967296 + s2;
+    let t = r5.getUint32(e), s = r5.getUint32(e + 4);
+    return t * 4294967296 + s;
   }
   _2.getUint64 = Or;
 });
@@ -136,19 +136,19 @@ var _e = g((E2) => {
   var Qe, Ye, Ze;
   Object.defineProperty(E2, "__esModule", { value: true });
   E2.utf8DecodeTD = E2.TEXT_DECODER_THRESHOLD = E2.utf8DecodeJs = E2.utf8EncodeTE = E2.TEXT_ENCODER_THRESHOLD = E2.utf8EncodeJs = E2.utf8Count = void 0;
-  var Nt = fe(), ke = (typeof process > "u" || ((Qe = process == null ? void 0 : process.env) === null || Qe === void 0 ? void 0 : Qe.TEXT_ENCODING) !== "never") && typeof TextEncoder < "u" && typeof TextDecoder < "u";
+  var Nt = fe(), ke2 = (typeof process > "u" || ((Qe = process == null ? void 0 : process.env) === null || Qe === void 0 ? void 0 : Qe.TEXT_ENCODING) !== "never") && typeof TextEncoder < "u" && typeof TextDecoder < "u";
   function Cr(r5) {
-    let e = r5.length, t = 0, s2 = 0;
-    for (; s2 < e; ) {
-      let n = r5.charCodeAt(s2++);
+    let e = r5.length, t = 0, s = 0;
+    for (; s < e; ) {
+      let n = r5.charCodeAt(s++);
       if ((n & 4294967168) === 0) {
         t++;
         continue;
       } else if ((n & 4294965248) === 0) t += 2;
       else {
-        if (n >= 55296 && n <= 56319 && s2 < e) {
-          let o = r5.charCodeAt(s2);
-          (o & 64512) === 56320 && (++s2, n = ((n & 1023) << 10) + (o & 1023) + 65536);
+        if (n >= 55296 && n <= 56319 && s < e) {
+          let o2 = r5.charCodeAt(s);
+          (o2 & 64512) === 56320 && (++s, n = ((n & 1023) << 10) + (o2 & 1023) + 65536);
         }
         (n & 4294901760) === 0 ? t += 3 : t += 4;
       }
@@ -157,17 +157,17 @@ var _e = g((E2) => {
   }
   E2.utf8Count = Cr;
   function Ir(r5, e, t) {
-    let s2 = r5.length, n = t, o = 0;
-    for (; o < s2; ) {
-      let a = r5.charCodeAt(o++);
+    let s = r5.length, n = t, o2 = 0;
+    for (; o2 < s; ) {
+      let a = r5.charCodeAt(o2++);
       if ((a & 4294967168) === 0) {
         e[n++] = a;
         continue;
       } else if ((a & 4294965248) === 0) e[n++] = a >> 6 & 31 | 192;
       else {
-        if (a >= 55296 && a <= 56319 && o < s2) {
-          let i = r5.charCodeAt(o);
-          (i & 64512) === 56320 && (++o, a = ((a & 1023) << 10) + (i & 1023) + 65536);
+        if (a >= 55296 && a <= 56319 && o2 < s) {
+          let i = r5.charCodeAt(o2);
+          (i & 64512) === 56320 && (++o2, a = ((a & 1023) << 10) + (i & 1023) + 65536);
         }
         (a & 4294901760) === 0 ? (e[n++] = a >> 12 & 15 | 224, e[n++] = a >> 6 & 63 | 128) : (e[n++] = a >> 18 & 7 | 240, e[n++] = a >> 12 & 63 | 128, e[n++] = a >> 6 & 63 | 128);
       }
@@ -175,8 +175,8 @@ var _e = g((E2) => {
     }
   }
   E2.utf8EncodeJs = Ir;
-  var me2 = ke ? new TextEncoder() : void 0;
-  E2.TEXT_ENCODER_THRESHOLD = ke ? typeof process < "u" && ((Ye = process == null ? void 0 : process.env) === null || Ye === void 0 ? void 0 : Ye.TEXT_ENCODING) !== "force" ? 200 : 0 : Nt.UINT32_MAX;
+  var me2 = ke2 ? new TextEncoder() : void 0;
+  E2.TEXT_ENCODER_THRESHOLD = ke2 ? typeof process < "u" && ((Ye = process == null ? void 0 : process.env) === null || Ye === void 0 ? void 0 : Ye.TEXT_ENCODING) !== "force" ? 200 : 0 : Nt.UINT32_MAX;
   function Ur(r5, e, t) {
     e.set(me2.encode(r5), t);
   }
@@ -186,30 +186,30 @@ var _e = g((E2) => {
   E2.utf8EncodeTE = me2?.encodeInto ? Nr : Ur;
   var Br = 4096;
   function jr(r5, e, t) {
-    let s2 = e, n = s2 + t, o = [], a = "";
-    for (; s2 < n; ) {
-      let i = r5[s2++];
-      if ((i & 128) === 0) o.push(i);
+    let s = e, n = s + t, o2 = [], a = "";
+    for (; s < n; ) {
+      let i = r5[s++];
+      if ((i & 128) === 0) o2.push(i);
       else if ((i & 224) === 192) {
-        let c = r5[s2++] & 63;
-        o.push((i & 31) << 6 | c);
+        let c = r5[s++] & 63;
+        o2.push((i & 31) << 6 | c);
       } else if ((i & 240) === 224) {
-        let c = r5[s2++] & 63, R2 = r5[s2++] & 63;
-        o.push((i & 31) << 12 | c << 6 | R2);
+        let c = r5[s++] & 63, R2 = r5[s++] & 63;
+        o2.push((i & 31) << 12 | c << 6 | R2);
       } else if ((i & 248) === 240) {
-        let c = r5[s2++] & 63, R2 = r5[s2++] & 63, d = r5[s2++] & 63, M2 = (i & 7) << 18 | c << 12 | R2 << 6 | d;
-        M2 > 65535 && (M2 -= 65536, o.push(M2 >>> 10 & 1023 | 55296), M2 = 56320 | M2 & 1023), o.push(M2);
-      } else o.push(i);
-      o.length >= Br && (a += String.fromCharCode(...o), o.length = 0);
+        let c = r5[s++] & 63, R2 = r5[s++] & 63, d = r5[s++] & 63, M2 = (i & 7) << 18 | c << 12 | R2 << 6 | d;
+        M2 > 65535 && (M2 -= 65536, o2.push(M2 >>> 10 & 1023 | 55296), M2 = 56320 | M2 & 1023), o2.push(M2);
+      } else o2.push(i);
+      o2.length >= Br && (a += String.fromCharCode(...o2), o2.length = 0);
     }
-    return o.length > 0 && (a += String.fromCharCode(...o)), a;
+    return o2.length > 0 && (a += String.fromCharCode(...o2)), a;
   }
   E2.utf8DecodeJs = jr;
-  var Lr = ke ? new TextDecoder() : null;
-  E2.TEXT_DECODER_THRESHOLD = ke ? typeof process < "u" && ((Ze = process == null ? void 0 : process.env) === null || Ze === void 0 ? void 0 : Ze.TEXT_DECODER) !== "force" ? 200 : 0 : Nt.UINT32_MAX;
+  var Lr = ke2 ? new TextDecoder() : null;
+  E2.TEXT_DECODER_THRESHOLD = ke2 ? typeof process < "u" && ((Ze = process == null ? void 0 : process.env) === null || Ze === void 0 ? void 0 : Ze.TEXT_DECODER) !== "force" ? 200 : 0 : Nt.UINT32_MAX;
   function Fr(r5, e, t) {
-    let s2 = r5.subarray(e, e + t);
-    return Lr.decode(s2);
+    let s = r5.subarray(e, e + t);
+    return Lr.decode(s);
   }
   E2.utf8DecodeTD = Fr;
 });
@@ -249,18 +249,18 @@ var st = g((w2) => {
       let t = new Uint8Array(4);
       return new DataView(t.buffer).setUint32(0, r5), t;
     } else {
-      let t = r5 / 4294967296, s2 = r5 & 4294967295, n = new Uint8Array(8), o = new DataView(n.buffer);
-      return o.setUint32(0, e << 2 | t & 3), o.setUint32(4, s2), n;
+      let t = r5 / 4294967296, s = r5 & 4294967295, n = new Uint8Array(8), o2 = new DataView(n.buffer);
+      return o2.setUint32(0, e << 2 | t & 3), o2.setUint32(4, s), n;
     }
     else {
-      let t = new Uint8Array(12), s2 = new DataView(t.buffer);
-      return s2.setUint32(0, e), (0, Bt.setInt64)(s2, 4, r5), t;
+      let t = new Uint8Array(12), s = new DataView(t.buffer);
+      return s.setUint32(0, e), (0, Bt.setInt64)(s, 4, r5), t;
     }
   }
   w2.encodeTimeSpecToTimestamp = jt;
   function Lt(r5) {
-    let e = r5.getTime(), t = Math.floor(e / 1e3), s2 = (e - t * 1e3) * 1e6, n = Math.floor(s2 / 1e9);
-    return { sec: t + n, nsec: s2 - n * 1e9 };
+    let e = r5.getTime(), t = Math.floor(e / 1e3), s = (e - t * 1e3) * 1e6, n = Math.floor(s / 1e9);
+    return { sec: t + n, nsec: s - n * 1e9 };
   }
   w2.encodeDateToTimeSpec = Lt;
   function Ft(r5) {
@@ -276,12 +276,12 @@ var st = g((w2) => {
       case 4:
         return { sec: e.getUint32(0), nsec: 0 };
       case 8: {
-        let t = e.getUint32(0), s2 = e.getUint32(4), n = (t & 3) * 4294967296 + s2, o = t >>> 2;
-        return { sec: n, nsec: o };
+        let t = e.getUint32(0), s = e.getUint32(4), n = (t & 3) * 4294967296 + s, o2 = t >>> 2;
+        return { sec: n, nsec: o2 };
       }
       case 12: {
-        let t = (0, Bt.getInt64)(e, 4), s2 = e.getUint32(0);
-        return { sec: t, nsec: s2 };
+        let t = (0, Bt.getInt64)(e, 4), s = e.getUint32(0);
+        return { sec: t, nsec: s };
       }
       default:
         throw new Vr.DecodeError(`Unrecognized data size for timestamp (expected 4, 8, or 12): ${r5.length}`);
@@ -295,51 +295,51 @@ var st = g((w2) => {
   w2.decodeTimestampExtension = qt;
   w2.timestampExtension = { type: w2.EXT_TIMESTAMP, encode: Ft, decode: qt };
 });
-var Ce = g((Oe) => {
+var Ce = g((Oe2) => {
   "use strict";
-  Object.defineProperty(Oe, "__esModule", { value: true });
-  Oe.ExtensionCodec = void 0;
-  var De = tt(), Hr = st(), Re = class {
+  Object.defineProperty(Oe2, "__esModule", { value: true });
+  Oe2.ExtensionCodec = void 0;
+  var De = tt(), Hr = st(), Re2 = class {
     constructor() {
       this.builtInEncoders = [], this.builtInDecoders = [], this.encoders = [], this.decoders = [], this.register(Hr.timestampExtension);
     }
-    register({ type: e, encode: t, decode: s2 }) {
-      if (e >= 0) this.encoders[e] = t, this.decoders[e] = s2;
+    register({ type: e, encode: t, decode: s }) {
+      if (e >= 0) this.encoders[e] = t, this.decoders[e] = s;
       else {
         let n = 1 + e;
-        this.builtInEncoders[n] = t, this.builtInDecoders[n] = s2;
+        this.builtInEncoders[n] = t, this.builtInDecoders[n] = s;
       }
     }
     tryToEncode(e, t) {
-      for (let s2 = 0; s2 < this.builtInEncoders.length; s2++) {
-        let n = this.builtInEncoders[s2];
+      for (let s = 0; s < this.builtInEncoders.length; s++) {
+        let n = this.builtInEncoders[s];
         if (n != null) {
-          let o = n(e, t);
-          if (o != null) {
-            let a = -1 - s2;
-            return new De.ExtData(a, o);
+          let o2 = n(e, t);
+          if (o2 != null) {
+            let a = -1 - s;
+            return new De.ExtData(a, o2);
           }
         }
       }
-      for (let s2 = 0; s2 < this.encoders.length; s2++) {
-        let n = this.encoders[s2];
+      for (let s = 0; s < this.encoders.length; s++) {
+        let n = this.encoders[s];
         if (n != null) {
-          let o = n(e, t);
-          if (o != null) {
-            let a = s2;
-            return new De.ExtData(a, o);
+          let o2 = n(e, t);
+          if (o2 != null) {
+            let a = s;
+            return new De.ExtData(a, o2);
           }
         }
       }
       return e instanceof De.ExtData ? e : null;
     }
-    decode(e, t, s2) {
+    decode(e, t, s) {
       let n = t < 0 ? this.builtInDecoders[-1 - t] : this.decoders[t];
-      return n ? n(e, t, s2) : new De.ExtData(t, e);
+      return n ? n(e, t, s) : new De.ExtData(t, e);
     }
   };
-  Oe.ExtensionCodec = Re;
-  Re.defaultCodec = new Re();
+  Oe2.ExtensionCodec = Re2;
+  Re2.defaultCodec = new Re2();
 });
 var nt = g((te2) => {
   "use strict";
@@ -364,8 +364,8 @@ var at = g((O2) => {
   O2.DEFAULT_MAX_DEPTH = 100;
   O2.DEFAULT_INITIAL_BUFFER_SIZE = 2048;
   var ot = class {
-    constructor(e = Gr.ExtensionCodec.defaultCodec, t = void 0, s2 = O2.DEFAULT_MAX_DEPTH, n = O2.DEFAULT_INITIAL_BUFFER_SIZE, o = false, a = false, i = false, c = false) {
-      this.extensionCodec = e, this.context = t, this.maxDepth = s2, this.initialBufferSize = n, this.sortKeys = o, this.forceFloat32 = a, this.ignoreUndefined = i, this.forceIntegerToFloat = c, this.pos = 0, this.view = new DataView(new ArrayBuffer(this.initialBufferSize)), this.bytes = new Uint8Array(this.view.buffer);
+    constructor(e = Gr.ExtensionCodec.defaultCodec, t = void 0, s = O2.DEFAULT_MAX_DEPTH, n = O2.DEFAULT_INITIAL_BUFFER_SIZE, o2 = false, a = false, i = false, c = false) {
+      this.extensionCodec = e, this.context = t, this.maxDepth = s, this.initialBufferSize = n, this.sortKeys = o2, this.forceFloat32 = a, this.ignoreUndefined = i, this.forceIntegerToFloat = c, this.pos = 0, this.view = new DataView(new ArrayBuffer(this.initialBufferSize)), this.bytes = new Uint8Array(this.view.buffer);
     }
     reinitializeState() {
       this.pos = 0;
@@ -385,8 +385,8 @@ var at = g((O2) => {
       this.view.byteLength < t && this.resizeBuffer(t * 2);
     }
     resizeBuffer(e) {
-      let t = new ArrayBuffer(e), s2 = new Uint8Array(t), n = new DataView(t);
-      s2.set(this.bytes), this.view = n, this.bytes = s2;
+      let t = new ArrayBuffer(e), s = new Uint8Array(t), n = new DataView(t);
+      s.set(this.bytes), this.view = n, this.bytes = s;
     }
     encodeNil() {
       this.writeU8(192);
@@ -414,8 +414,8 @@ var at = g((O2) => {
       }
     }
     encodeObject(e, t) {
-      let s2 = this.extensionCodec.tryToEncode(e, this.context);
-      if (s2 != null) this.encodeExtension(s2);
+      let s = this.extensionCodec.tryToEncode(e, this.context);
+      if (s != null) this.encodeExtension(s);
       else if (Array.isArray(e)) this.encodeArray(e, t);
       else if (ArrayBuffer.isView(e)) this.encodeBinary(e);
       else if (typeof e == "object") this.encodeMap(e, t);
@@ -427,33 +427,33 @@ var at = g((O2) => {
       else if (t < 65536) this.writeU8(197), this.writeU16(t);
       else if (t < 4294967296) this.writeU8(198), this.writeU32(t);
       else throw new Error(`Too large binary: ${t}`);
-      let s2 = (0, $r.ensureUint8Array)(e);
-      this.writeU8a(s2);
+      let s = (0, $r.ensureUint8Array)(e);
+      this.writeU8a(s);
     }
     encodeArray(e, t) {
-      let s2 = e.length;
-      if (s2 < 16) this.writeU8(144 + s2);
-      else if (s2 < 65536) this.writeU8(220), this.writeU16(s2);
-      else if (s2 < 4294967296) this.writeU8(221), this.writeU32(s2);
-      else throw new Error(`Too large array: ${s2}`);
+      let s = e.length;
+      if (s < 16) this.writeU8(144 + s);
+      else if (s < 65536) this.writeU8(220), this.writeU16(s);
+      else if (s < 4294967296) this.writeU8(221), this.writeU32(s);
+      else throw new Error(`Too large array: ${s}`);
       for (let n of e) this.doEncode(n, t + 1);
     }
     countWithoutUndefined(e, t) {
-      let s2 = 0;
-      for (let n of t) e[n] !== void 0 && s2++;
-      return s2;
+      let s = 0;
+      for (let n of t) e[n] !== void 0 && s++;
+      return s;
     }
     encodeMap(e, t) {
-      let s2 = Object.keys(e);
-      this.sortKeys && s2.sort();
-      let n = this.ignoreUndefined ? this.countWithoutUndefined(e, s2) : s2.length;
+      let s = Object.keys(e);
+      this.sortKeys && s.sort();
+      let n = this.ignoreUndefined ? this.countWithoutUndefined(e, s) : s.length;
       if (n < 16) this.writeU8(128 + n);
       else if (n < 65536) this.writeU8(222), this.writeU16(n);
       else if (n < 4294967296) this.writeU8(223), this.writeU32(n);
       else throw new Error(`Too large map object: ${n}`);
-      for (let o of s2) {
-        let a = e[o];
-        this.ignoreUndefined && a === void 0 || (this.encodeString(o), this.doEncode(a, t + 1));
+      for (let o2 of s) {
+        let a = e[o2];
+        this.ignoreUndefined && a === void 0 || (this.encodeString(o2), this.doEncode(a, t + 1));
       }
     }
     encodeExtension(e) {
@@ -506,15 +506,15 @@ var at = g((O2) => {
   };
   O2.Encoder = ot;
 });
-var zt = g((Ie) => {
+var zt = g((Ie2) => {
   "use strict";
-  Object.defineProperty(Ie, "__esModule", { value: true });
-  Ie.encode = void 0;
+  Object.defineProperty(Ie2, "__esModule", { value: true });
+  Ie2.encode = void 0;
   var Xr = at(), Kr = {};
   function Qr(r5, e = Kr) {
     return new Xr.Encoder(e.extensionCodec, e.context, e.maxDepth, e.initialBufferSize, e.sortKeys, e.forceFloat32, e.ignoreUndefined, e.forceIntegerToFloat).encodeSharedRef(r5);
   }
-  Ie.encode = Qr;
+  Ie2.encode = Qr;
 });
 var Gt = g((Ue) => {
   "use strict";
@@ -532,30 +532,30 @@ var $t = g((Ne2) => {
   var Zr = _e(), es = 16, ts = 16, it = class {
     constructor(e = es, t = ts) {
       this.maxKeyLength = e, this.maxLengthPerKey = t, this.hit = 0, this.miss = 0, this.caches = [];
-      for (let s2 = 0; s2 < this.maxKeyLength; s2++) this.caches.push([]);
+      for (let s = 0; s < this.maxKeyLength; s++) this.caches.push([]);
     }
     canBeCached(e) {
       return e > 0 && e <= this.maxKeyLength;
     }
-    find(e, t, s2) {
-      let n = this.caches[s2 - 1];
-      e: for (let o of n) {
-        let a = o.bytes;
-        for (let i = 0; i < s2; i++) if (a[i] !== e[t + i]) continue e;
-        return o.str;
+    find(e, t, s) {
+      let n = this.caches[s - 1];
+      e: for (let o2 of n) {
+        let a = o2.bytes;
+        for (let i = 0; i < s; i++) if (a[i] !== e[t + i]) continue e;
+        return o2.str;
       }
       return null;
     }
     store(e, t) {
-      let s2 = this.caches[e.length - 1], n = { bytes: e, str: t };
-      s2.length >= this.maxLengthPerKey ? s2[Math.random() * s2.length | 0] = n : s2.push(n);
+      let s = this.caches[e.length - 1], n = { bytes: e, str: t };
+      s.length >= this.maxLengthPerKey ? s[Math.random() * s.length | 0] = n : s.push(n);
     }
-    decode(e, t, s2) {
-      let n = this.find(e, t, s2);
+    decode(e, t, s) {
+      let n = this.find(e, t, s);
       if (n != null) return this.hit++, n;
       this.miss++;
-      let o = (0, Zr.utf8DecodeJs)(e, t, s2), a = Uint8Array.prototype.slice.call(e, t, t + s2);
-      return this.store(a, o), o;
+      let o2 = (0, Zr.utf8DecodeJs)(e, t, s), a = Uint8Array.prototype.slice.call(e, t, t + s);
+      return this.store(a, o2), o2;
     }
   };
   Ne2.CachedKeyDecoder = it;
@@ -567,38 +567,38 @@ var Be = g((j2) => {
   var lt = Gt(), rs = Ce(), X = fe(), ct = _e(), ut = nt(), ss = $t(), B2 = Ae(), ns = (r5) => {
     let e = typeof r5;
     return e === "string" || e === "number";
-  }, be = -1, dt = new DataView(new ArrayBuffer(0)), os = new Uint8Array(dt.buffer);
+  }, be2 = -1, dt2 = new DataView(new ArrayBuffer(0)), os = new Uint8Array(dt2.buffer);
   j2.DataViewIndexOutOfBoundsError = (() => {
     try {
-      dt.getInt8(0);
+      dt2.getInt8(0);
     } catch (r5) {
       return r5.constructor;
     }
     throw new Error("never reached");
   })();
   var Xt = new j2.DataViewIndexOutOfBoundsError("Insufficient data"), as = new ss.CachedKeyDecoder(), pt = class {
-    constructor(e = rs.ExtensionCodec.defaultCodec, t = void 0, s2 = X.UINT32_MAX, n = X.UINT32_MAX, o = X.UINT32_MAX, a = X.UINT32_MAX, i = X.UINT32_MAX, c = as) {
-      this.extensionCodec = e, this.context = t, this.maxStrLength = s2, this.maxBinLength = n, this.maxArrayLength = o, this.maxMapLength = a, this.maxExtLength = i, this.keyDecoder = c, this.totalPos = 0, this.pos = 0, this.view = dt, this.bytes = os, this.headByte = be, this.stack = [];
+    constructor(e = rs.ExtensionCodec.defaultCodec, t = void 0, s = X.UINT32_MAX, n = X.UINT32_MAX, o2 = X.UINT32_MAX, a = X.UINT32_MAX, i = X.UINT32_MAX, c = as) {
+      this.extensionCodec = e, this.context = t, this.maxStrLength = s, this.maxBinLength = n, this.maxArrayLength = o2, this.maxMapLength = a, this.maxExtLength = i, this.keyDecoder = c, this.totalPos = 0, this.pos = 0, this.view = dt2, this.bytes = os, this.headByte = be2, this.stack = [];
     }
     reinitializeState() {
-      this.totalPos = 0, this.headByte = be, this.stack.length = 0;
+      this.totalPos = 0, this.headByte = be2, this.stack.length = 0;
     }
     setBuffer(e) {
       this.bytes = (0, ut.ensureUint8Array)(e), this.view = (0, ut.createDataView)(this.bytes), this.pos = 0;
     }
     appendBuffer(e) {
-      if (this.headByte === be && !this.hasRemaining(1)) this.setBuffer(e);
+      if (this.headByte === be2 && !this.hasRemaining(1)) this.setBuffer(e);
       else {
-        let t = this.bytes.subarray(this.pos), s2 = (0, ut.ensureUint8Array)(e), n = new Uint8Array(t.length + s2.length);
-        n.set(t), n.set(s2, t.length), this.setBuffer(n);
+        let t = this.bytes.subarray(this.pos), s = (0, ut.ensureUint8Array)(e), n = new Uint8Array(t.length + s.length);
+        n.set(t), n.set(s, t.length), this.setBuffer(n);
       }
     }
     hasRemaining(e) {
       return this.view.byteLength - this.pos >= e;
     }
     createExtraByteError(e) {
-      let { view: t, pos: s2 } = this;
-      return new RangeError(`Extra ${t.byteLength - s2} of ${t.byteLength} byte(s) found at buffer[${e}]`);
+      let { view: t, pos: s } = this;
+      return new RangeError(`Extra ${t.byteLength - s} of ${t.byteLength} byte(s) found at buffer[${e}]`);
     }
     decode(e) {
       this.reinitializeState(), this.setBuffer(e);
@@ -610,12 +610,12 @@ var Be = g((j2) => {
       for (this.reinitializeState(), this.setBuffer(e); this.hasRemaining(1); ) yield this.doDecodeSync();
     }
     async decodeAsync(e) {
-      let t = false, s2;
+      let t = false, s;
       for await (let i of e) {
         if (t) throw this.createExtraByteError(this.totalPos);
         this.appendBuffer(i);
         try {
-          s2 = this.doDecodeSync(), t = true;
+          s = this.doDecodeSync(), t = true;
         } catch (c) {
           if (!(c instanceof j2.DataViewIndexOutOfBoundsError)) throw c;
         }
@@ -623,10 +623,10 @@ var Be = g((j2) => {
       }
       if (t) {
         if (this.hasRemaining(1)) throw this.createExtraByteError(this.totalPos);
-        return s2;
+        return s;
       }
-      let { headByte: n, pos: o, totalPos: a } = this;
-      throw new RangeError(`Insufficient data in parsing ${(0, lt.prettyByte)(n)} at ${a} (${o} in the current buffer)`);
+      let { headByte: n, pos: o2, totalPos: a } = this;
+      throw new RangeError(`Insufficient data in parsing ${(0, lt.prettyByte)(n)} at ${a} (${o2} in the current buffer)`);
     }
     decodeArrayStream(e) {
       return this.decodeMultiAsync(e, true);
@@ -635,10 +635,10 @@ var Be = g((j2) => {
       return this.decodeMultiAsync(e, false);
     }
     async *decodeMultiAsync(e, t) {
-      let s2 = t, n = -1;
-      for await (let o of e) {
+      let s = t, n = -1;
+      for await (let o2 of e) {
         if (t && n === 0) throw this.createExtraByteError(this.totalPos);
-        this.appendBuffer(o), s2 && (n = this.readArraySize(), s2 = false, this.complete());
+        this.appendBuffer(o2), s && (n = this.readArraySize(), s = false, this.complete());
         try {
           for (; yield this.doDecodeSync(), --n !== 0; ) ;
         } catch (a) {
@@ -739,17 +739,17 @@ var Be = g((j2) => {
           t = this.decodeExtension(n, 4);
         } else throw new B2.DecodeError(`Unrecognized type byte: ${(0, lt.prettyByte)(e)}`);
         this.complete();
-        let s2 = this.stack;
-        for (; s2.length > 0; ) {
-          let n = s2[s2.length - 1];
-          if (n.type === 0) if (n.array[n.position] = t, n.position++, n.position === n.size) s2.pop(), t = n.array;
+        let s = this.stack;
+        for (; s.length > 0; ) {
+          let n = s[s.length - 1];
+          if (n.type === 0) if (n.array[n.position] = t, n.position++, n.position === n.size) s.pop(), t = n.array;
           else continue e;
           else if (n.type === 1) {
             if (!ns(t)) throw new B2.DecodeError("The type of key must be string or number but " + typeof t);
             if (t === "__proto__") throw new B2.DecodeError("The key __proto__ is not allowed");
             n.key = t, n.type = 2;
             continue e;
-          } else if (n.map[n.key] = t, n.readCount++, n.readCount === n.size) s2.pop(), t = n.map;
+          } else if (n.map[n.key] = t, n.readCount++, n.readCount === n.size) s.pop(), t = n.map;
           else {
             n.key = null, n.type = 1;
             continue e;
@@ -759,10 +759,10 @@ var Be = g((j2) => {
       }
     }
     readHeadByte() {
-      return this.headByte === be && (this.headByte = this.readU8()), this.headByte;
+      return this.headByte === be2 && (this.headByte = this.readU8()), this.headByte;
     }
     complete() {
-      this.headByte = be;
+      this.headByte = be2;
     }
     readArraySize() {
       let e = this.readHeadByte();
@@ -786,11 +786,11 @@ var Be = g((j2) => {
       this.stack.push({ type: 0, size: e, array: new Array(e), position: 0 });
     }
     decodeUtf8String(e, t) {
-      var s2;
+      var s;
       if (e > this.maxStrLength) throw new B2.DecodeError(`Max length exceeded: UTF-8 byte length (${e}) > maxStrLength (${this.maxStrLength})`);
       if (this.bytes.byteLength < this.pos + t + e) throw Xt;
-      let n = this.pos + t, o;
-      return this.stateIsMapKey() && (!((s2 = this.keyDecoder) === null || s2 === void 0) && s2.canBeCached(e)) ? o = this.keyDecoder.decode(this.bytes, n, e) : e > ct.TEXT_DECODER_THRESHOLD ? o = (0, ct.utf8DecodeTD)(this.bytes, n, e) : o = (0, ct.utf8DecodeJs)(this.bytes, n, e), this.pos += t + e, o;
+      let n = this.pos + t, o2;
+      return this.stateIsMapKey() && (!((s = this.keyDecoder) === null || s === void 0) && s.canBeCached(e)) ? o2 = this.keyDecoder.decode(this.bytes, n, e) : e > ct.TEXT_DECODER_THRESHOLD ? o2 = (0, ct.utf8DecodeTD)(this.bytes, n, e) : o2 = (0, ct.utf8DecodeJs)(this.bytes, n, e), this.pos += t + e, o2;
     }
     stateIsMapKey() {
       return this.stack.length > 0 ? this.stack[this.stack.length - 1].type === 1 : false;
@@ -798,13 +798,13 @@ var Be = g((j2) => {
     decodeBinary(e, t) {
       if (e > this.maxBinLength) throw new B2.DecodeError(`Max length exceeded: bin length (${e}) > maxBinLength (${this.maxBinLength})`);
       if (!this.hasRemaining(e + t)) throw Xt;
-      let s2 = this.pos + t, n = this.bytes.subarray(s2, s2 + e);
+      let s = this.pos + t, n = this.bytes.subarray(s, s + e);
       return this.pos += t + e, n;
     }
     decodeExtension(e, t) {
       if (e > this.maxExtLength) throw new B2.DecodeError(`Max length exceeded: ext length (${e}) > maxExtLength (${this.maxExtLength})`);
-      let s2 = this.view.getInt8(this.pos + t), n = this.decodeBinary(e, t + 1);
-      return this.extensionCodec.decode(n, s2, this.context);
+      let s = this.view.getInt8(this.pos + t), n = this.decodeBinary(e, t + 1);
+      return this.extensionCodec.decode(n, s, this.context);
     }
     lookU8() {
       return this.view.getUint8(this.pos);
@@ -888,9 +888,9 @@ var Zt = g((q2) => {
     let e = r5.getReader();
     try {
       for (; ; ) {
-        let { done: t, value: s2 } = await e.read();
+        let { done: t, value: s } = await e.read();
         if (t) return;
-        cs(s2), yield s2;
+        cs(s), yield s;
       }
     } finally {
       e.releaseLock();
@@ -1012,8 +1012,8 @@ var P = class extends Error {
 var h = typeof process < "u" && process.release && process.release.name === "node";
 var ze;
 if (globalThis.document) ze = (r5) => new Promise((e, t) => {
-  let s2 = document.createElement("script");
-  s2.src = r5, s2.onload = () => e(), s2.onerror = t, document.head.appendChild(s2);
+  let s = document.createElement("script");
+  s.src = r5, s.onload = () => e(), s.onerror = t, document.head.appendChild(s);
 });
 else if (globalThis.importScripts) ze = async (r5) => {
   try {
@@ -1061,14 +1061,14 @@ function Ge(r5, e, t) {
   l._Rf_defineVar(A(e), A(t), A(r5));
 }
 function $e(r5, e) {
-  let t = {}, s2 = { n: 0 };
+  let t = {}, s = { n: 0 };
   try {
     let n = new le(e);
-    y(n, s2), t.code = l.allocateUTF8(r5);
-    let o = l._R_ParseEvalString(t.code, n.ptr);
-    return p.wrap(o);
+    y(n, s), t.code = l.allocateUTF8(r5);
+    let o2 = l._R_ParseEvalString(t.code, n.ptr);
+    return p.wrap(o2);
   } finally {
-    Tt(t), b(s2.n);
+    Tt(t), b(s.n);
   }
 }
 function ie(r5, e) {
@@ -1096,16 +1096,16 @@ function At(r5) {
 }
 function kr(r5) {
   let e = { n: 0 };
-  if (r5.every((s2) => s2 && typeof s2 == "object" && !Te(s2) && !H(s2))) {
-    let s2 = r5, n = s2.every((a) => Object.keys(a).filter((i) => !Object.keys(s2[0]).includes(i)).length === 0 && Object.keys(s2[0]).filter((i) => !Object.keys(a).includes(i)).length === 0), o = s2.every((a) => Object.values(a).every((i) => Ct(i) || Ot(i)));
-    if (n && o) return de.fromD3(s2);
+  if (r5.every((s) => s && typeof s == "object" && !Te(s) && !H(s))) {
+    let s = r5, n = s.every((a) => Object.keys(a).filter((i) => !Object.keys(s[0]).includes(i)).length === 0 && Object.keys(s[0]).filter((i) => !Object.keys(a).includes(i)).length === 0), o2 = s.every((a) => Object.values(a).every((i) => Ct(i) || Ot(i)));
+    if (n && o2) return de.fromD3(s);
   }
-  if (r5.every((s2) => typeof s2 == "boolean" || s2 === null)) return new z(r5);
-  if (r5.every((s2) => typeof s2 == "number" || s2 === null)) return new ye(r5);
-  if (r5.every((s2) => typeof s2 == "string" || s2 === null)) return new N(r5);
+  if (r5.every((s) => typeof s == "boolean" || s === null)) return new z(r5);
+  if (r5.every((s) => typeof s == "number" || s === null)) return new ye(r5);
+  if (r5.every((s) => typeof s == "string" || s === null)) return new N(r5);
   try {
-    let s2 = new F([new k("c"), ...r5]);
-    return y(s2, e), s2.eval();
+    let s = new F([new k("c"), ...r5]);
+    return y(s, e), s.eval();
   } finally {
     b(e.n);
   }
@@ -1116,7 +1116,7 @@ var f = class {
   }
   type() {
     let e = l._TYPEOF(this.ptr);
-    return Object.keys(W).find((s2) => W[s2] === e);
+    return Object.keys(W).find((s) => W[s] === e);
   }
 };
 var _r_instances, e_fn, _a;
@@ -1127,8 +1127,8 @@ var p = (_a = class extends f {
     __privateAdd(this, _r_instances);
   }
   static wrap(e) {
-    let t = l._TYPEOF(e), s2 = Object.keys(W)[Object.values(W).indexOf(t)];
-    return new (Dt(s2))(new f(e));
+    let t = l._TYPEOF(e), s = Object.keys(W)[Object.values(W).indexOf(t)];
+    return new (Dt(s))(new f(e));
   }
   get [Symbol.toStringTag]() {
     return `RObject:${this.type()}`;
@@ -1171,7 +1171,7 @@ var p = (_a = class extends f {
   setNames(e) {
     let t;
     if (e === null) t = x.null;
-    else if (Array.isArray(e) && e.every((s2) => typeof s2 == "string" || s2 === null)) t = new N(e);
+    else if (Array.isArray(e) && e.every((s) => typeof s == "string" || s === null)) t = new N(e);
     else throw new Error("Argument to setNames must be null or an Array of strings or null");
     return l._Rf_setAttrib(this.ptr, x.namesSymbol.ptr, t.ptr), this;
   }
@@ -1198,44 +1198,44 @@ var p = (_a = class extends f {
   pluck(...e) {
     let t = St(x.null);
     try {
-      let s2 = (o, a) => {
-        let i = o.get(a);
+      let s = (o2, a) => {
+        let i = o2.get(a);
         return _t(i, t);
-      }, n = e.reduce(s2, this);
+      }, n = e.reduce(s, this);
       return n.isNull() ? void 0 : n;
     } finally {
       kt(t);
     }
   }
   set(e, t) {
-    let s2 = { n: 0 };
+    let s = { n: 0 };
     try {
       let n = new _a(e);
-      y(n, s2);
-      let o = new _a(t);
-      y(o, s2);
-      let a = new k("[[<-"), i = l._Rf_lang4(a.ptr, this.ptr, n.ptr, o.ptr);
-      return y(i, s2), _a.wrap(ie(i, x.baseEnv));
+      y(n, s);
+      let o2 = new _a(t);
+      y(o2, s);
+      let a = new k("[[<-"), i = l._Rf_lang4(a.ptr, this.ptr, n.ptr, o2.ptr);
+      return y(i, s), _a.wrap(ie(i, x.baseEnv));
     } finally {
-      b(s2.n);
+      b(s.n);
     }
   }
   static getMethods(e) {
-    let t = /* @__PURE__ */ new Set(), s2 = e;
+    let t = /* @__PURE__ */ new Set(), s = e;
     do
-      Object.getOwnPropertyNames(s2).map((n) => t.add(n));
-    while (s2 = Object.getPrototypeOf(s2));
+      Object.getOwnPropertyNames(s).map((n) => t.add(n));
+    while (s = Object.getPrototypeOf(s));
     return [...t.keys()].filter((n) => typeof e[n] == "function");
   }
 }, _r_instances = new WeakSet(), e_fn = function(e, t) {
-  let s2 = { n: 0 };
+  let s = { n: 0 };
   try {
     let n = new _a(e);
-    y(n, s2);
-    let o = l._Rf_lang3(t, this.ptr, n.ptr);
-    return y(o, s2), _a.wrap(ie(o, x.baseEnv));
+    y(n, s);
+    let o2 = l._Rf_lang3(t, this.ptr, n.ptr);
+    return y(o2, s), _a.wrap(ie(o2, x.baseEnv));
   } finally {
-    b(s2.n);
+    b(s.n);
   }
 }, _a);
 var ce = class extends p {
@@ -1284,10 +1284,10 @@ var ue = class r extends p {
     if (e instanceof f) return G(e, "pairlist"), super(e), this;
     let t = { n: 0 };
     try {
-      let { names: s2, values: n } = Z(e), o = r.wrap(l._Rf_allocList(n.length));
-      y(o, t);
-      for (let [a, i] = [0, o]; !i.isNull(); [a, i] = [a + 1, i.cdr()]) i.setcar(new p(n[a]));
-      o.setNames(s2), super(o);
+      let { names: s, values: n } = Z(e), o2 = r.wrap(l._Rf_allocList(n.length));
+      y(o2, t);
+      for (let [a, i] = [0, o2]; !i.isNull(); [a, i] = [a + 1, i.cdr()]) i.setcar(new p(n[a]));
+      o2.setNames(s), super(o2);
     } finally {
       b(t.n);
     }
@@ -1298,23 +1298,23 @@ var ue = class r extends p {
   toArray(e = { depth: 1 }) {
     return this.toJs(e).values;
   }
-  toObject({ allowDuplicateKey: e = true, allowEmptyKey: t = false, depth: s2 = -1 } = {}) {
-    let n = this.entries({ depth: s2 }), o = n.map(([a]) => a);
-    if (!e && new Set(o).size !== o.length) throw new Error("Duplicate key when converting pairlist without allowDuplicateKey enabled");
-    if (!t && o.some((a) => !a)) throw new Error("Empty or null key when converting pairlist without allowEmptyKey enabled");
+  toObject({ allowDuplicateKey: e = true, allowEmptyKey: t = false, depth: s = -1 } = {}) {
+    let n = this.entries({ depth: s }), o2 = n.map(([a]) => a);
+    if (!e && new Set(o2).size !== o2.length) throw new Error("Duplicate key when converting pairlist without allowDuplicateKey enabled");
+    if (!t && o2.some((a) => !a)) throw new Error("Empty or null key when converting pairlist without allowEmptyKey enabled");
     return Object.fromEntries(n.filter((a, i) => n.findIndex((c) => c[0] === a[0]) === i));
   }
   entries(e = { depth: 1 }) {
     let t = this.toJs(e);
-    return t.values.map((s2, n) => [t.names ? t.names[n] : null, s2]);
+    return t.values.map((s, n) => [t.names ? t.names[n] : null, s]);
   }
   toJs(e = { depth: 0 }, t = 1) {
-    let s2 = [], n = false, o = [];
+    let s = [], n = false, o2 = [];
     for (let i = this; !i.isNull(); i = i.cdr()) {
       let c = i.tag();
-      c.isNull() ? s2.push("") : (n = true, s2.push(c.toString())), e.depth && t >= e.depth ? o.push(i.car()) : o.push(i.car().toJs(e, t + 1));
+      c.isNull() ? s.push("") : (n = true, s.push(c.toString())), e.depth && t >= e.depth ? o2.push(i.car()) : o2.push(i.car().toJs(e, t + 1));
     }
-    return { type: "pairlist", names: n ? s2 : null, values: o };
+    return { type: "pairlist", names: n ? s : null, values: o2 };
   }
   includes(e) {
     return e in this.toObject();
@@ -1337,10 +1337,10 @@ var F = class r2 extends p {
     if (e instanceof f) return G(e, "call"), super(e), this;
     let t = { n: 0 };
     try {
-      let { values: s2 } = Z(e), n = s2.map((a) => y(new p(a), t)), o = r2.wrap(l._Rf_allocVector(W.call, s2.length));
-      y(o, t);
-      for (let [a, i] = [0, o]; !i.isNull(); [a, i] = [a + 1, i.cdr()]) i.setcar(n[a]);
-      super(o);
+      let { values: s } = Z(e), n = s.map((a) => y(new p(a), t)), o2 = r2.wrap(l._Rf_allocVector(W.call, s.length));
+      y(o2, t);
+      for (let [a, i] = [0, o2]; !i.isNull(); [a, i] = [a + 1, i.cdr()]) i.setcar(n[a]);
+      super(o2);
     } finally {
       b(t.n);
     }
@@ -1365,8 +1365,8 @@ var F = class r2 extends p {
     try {
       let t = l._Rf_lang2(new k("deparse1").ptr, l._Rf_lang2(new k("quote").ptr, this.ptr));
       y(t, e);
-      let s2 = N.wrap(ie(t, x.baseEnv));
-      return y(s2, e), s2.toString();
+      let s = N.wrap(ie(t, x.baseEnv));
+      return y(s, e), s.toString();
     } finally {
       b(e.n);
     }
@@ -1381,17 +1381,17 @@ var pe = class r3 extends p {
       }
       return this;
     }
-    let s2 = { n: 0 };
+    let s = { n: 0 };
     try {
-      let n = Z(e), o = l._Rf_allocVector(W.list, n.values.length);
-      y(o, s2), n.values.forEach((i, c) => {
-        It(i) ? l._SET_VECTOR_ELT(o, c, new r3(i).ptr) : l._SET_VECTOR_ELT(o, c, new p(i).ptr);
+      let n = Z(e), o2 = l._Rf_allocVector(W.list, n.values.length);
+      y(o2, s), n.values.forEach((i, c) => {
+        It(i) ? l._SET_VECTOR_ELT(o2, c, new r3(i).ptr) : l._SET_VECTOR_ELT(o2, c, new p(i).ptr);
       });
       let a = t || n.names;
       if (a && a.length !== n.values.length) throw new Error("Can't construct named `RList`. Supplied `names` must be the same length as the list.");
-      p.wrap(o).setNames(a), super(new f(o));
+      p.wrap(o2).setNames(a), super(new f(o2));
     } finally {
-      b(s2.n);
+      b(s.n);
     }
   }
   get length() {
@@ -1404,22 +1404,22 @@ var pe = class r3 extends p {
   toArray(e = { depth: 1 }) {
     return this.toJs(e).values;
   }
-  toObject({ allowDuplicateKey: e = true, allowEmptyKey: t = false, depth: s2 = -1 } = {}) {
-    let n = this.entries({ depth: s2 }), o = n.map(([a]) => a);
-    if (!e && new Set(o).size !== o.length) throw new Error("Duplicate key when converting list without allowDuplicateKey enabled");
-    if (!t && o.some((a) => !a)) throw new Error("Empty or null key when converting list without allowEmptyKey enabled");
+  toObject({ allowDuplicateKey: e = true, allowEmptyKey: t = false, depth: s = -1 } = {}) {
+    let n = this.entries({ depth: s }), o2 = n.map(([a]) => a);
+    if (!e && new Set(o2).size !== o2.length) throw new Error("Duplicate key when converting list without allowDuplicateKey enabled");
+    if (!t && o2.some((a) => !a)) throw new Error("Empty or null key when converting list without allowEmptyKey enabled");
     return Object.fromEntries(n.filter((a, i) => n.findIndex((c) => c[0] === a[0]) === i));
   }
   toD3() {
     if (!this.isDataFrame()) throw new Error("Can't convert R list object to D3 format. Object must be of class 'data.frame'.");
-    return this.entries().reduce((t, s2) => (s2[1].forEach((n, o) => t[o] = Object.assign(t[o] || {}, { [s2[0]]: n })), t), []);
+    return this.entries().reduce((t, s) => (s[1].forEach((n, o2) => t[o2] = Object.assign(t[o2] || {}, { [s[0]]: n })), t), []);
   }
   entries(e = { depth: -1 }) {
     let t = this.toJs(e);
-    return this.isDataFrame() && e.depth < 0 && (t.values = t.values.map((s2) => s2.toArray())), t.values.map((s2, n) => [t.names ? t.names[n] : null, s2]);
+    return this.isDataFrame() && e.depth < 0 && (t.values = t.values.map((s) => s.toArray())), t.values.map((s, n) => [t.names ? t.names[n] : null, s]);
   }
   toJs(e = { depth: 0 }, t = 1) {
-    return { type: "list", names: this.names(), values: [...Array(this.length).keys()].map((s2) => e.depth && t >= e.depth ? this.get(s2 + 1) : this.get(s2 + 1).toJs(e, t + 1)) };
+    return { type: "list", names: this.names(), values: [...Array(this.length).keys()].map((s) => e.depth && t >= e.depth ? this.get(s + 1) : this.get(s + 1).toJs(e, t + 1)) };
   }
 };
 var de = class r4 extends pe {
@@ -1431,13 +1431,13 @@ var de = class r4 extends pe {
     return r4.fromObject(e);
   }
   static fromObject(e) {
-    let { names: t, values: s2 } = Z(e), n = { n: 0 };
+    let { names: t, values: s } = Z(e), n = { n: 0 };
     try {
-      let o = !!t && t.length > 0 && t.every((i) => i), a = s2.length > 0 && s2.every((i) => Array.isArray(i) || ArrayBuffer.isView(i) || i instanceof ArrayBuffer);
-      if (o && a) {
-        let i = s2, c = i.every((d) => d.length === i[0].length), R2 = i.every((d) => Ct(d[0]) || Ot(d[0]));
+      let o2 = !!t && t.length > 0 && t.every((i) => i), a = s.length > 0 && s.every((i) => Array.isArray(i) || ArrayBuffer.isView(i) || i instanceof ArrayBuffer);
+      if (o2 && a) {
+        let i = s, c = i.every((d) => d.length === i[0].length), R2 = i.every((d) => Ct(d[0]) || Ot(d[0]));
         if (c && R2) {
-          let d = new pe({ type: "list", names: t, values: i.map((Ee) => At(Ee)) });
+          let d = new pe({ type: "list", names: t, values: i.map((Ee2) => At(Ee2)) });
           y(d, n);
           let M2 = new F([new k("as.data.frame"), d]);
           return y(M2, n), new r4(M2.eval());
@@ -1449,26 +1449,26 @@ var de = class r4 extends pe {
     throw new Error("Can't construct `data.frame`. Source object is not eligible.");
   }
   static fromD3(e) {
-    return this.fromObject(Object.fromEntries(Object.keys(e[0]).map((t) => [t, e.map((s2) => s2[t])])));
+    return this.fromObject(Object.fromEntries(Object.keys(e[0]).map((t) => [t, e.map((s) => s[t])])));
   }
 };
 var Y = class extends p {
   exec(...e) {
     let t = { n: 0 };
     try {
-      let s2 = new F([this, ...e]);
-      return y(s2, t), s2.eval();
+      let s = new F([this, ...e]);
+      return y(s, t), s.eval();
     } finally {
       b(t.n);
     }
   }
   capture(e = {}, ...t) {
-    let s2 = { n: 0 };
+    let s = { n: 0 };
     try {
       let n = new F([this, ...t]);
-      return y(n, s2), n.capture(e);
+      return y(n, s), n.capture(e);
     } finally {
-      b(s2.n);
+      b(s.n);
     }
   }
 };
@@ -1503,17 +1503,17 @@ var le = class extends p {
     if (e instanceof f) return G(e, "environment"), super(e), this;
     let t = 0;
     try {
-      let { names: s2, values: n } = Z(e), o = ae(l._R_NewEnv(x.globalEnv.ptr, 0, 0));
+      let { names: s, values: n } = Z(e), o2 = ae(l._R_NewEnv(x.globalEnv.ptr, 0, 0));
       ++t, n.forEach((a, i) => {
-        let c = s2 ? s2[i] : null;
+        let c = s ? s[i] : null;
         if (!c) throw new Error("Can't create object in new environment with empty symbol name");
         let R2 = new k(c), d = ae(new p(a));
         try {
-          Ge(o, R2, d);
+          Ge(o2, R2, d);
         } finally {
           b(1);
         }
-      }), super(new f(o));
+      }), super(new f(o2));
     } finally {
       b(t);
     }
@@ -1522,9 +1522,9 @@ var le = class extends p {
     return N.wrap(l._R_lsInternal3(this.ptr, Number(e), Number(t))).toArray();
   }
   bind(e, t) {
-    let s2 = new k(e), n = ae(new p(t));
+    let s = new k(e), n = ae(new p(t));
     try {
-      Ge(this, s2, n);
+      Ge(this, s, n);
     } finally {
       b(1);
     }
@@ -1541,23 +1541,23 @@ var le = class extends p {
   }
   toObject({ depth: e = -1 } = {}) {
     let t = this.names();
-    return Object.fromEntries([...Array(t.length).keys()].map((s2) => {
-      let n = this.getDollar(t[s2]);
-      return [t[s2], e < 0 ? n : n.toJs({ depth: e })];
+    return Object.fromEntries([...Array(t.length).keys()].map((s) => {
+      let n = this.getDollar(t[s]);
+      return [t[s], e < 0 ? n : n.toJs({ depth: e })];
     }));
   }
   toJs(e = { depth: 0 }, t = 1) {
-    let s2 = this.names(), n = [...Array(s2.length).keys()].map((o) => e.depth && t >= e.depth ? this.getDollar(s2[o]) : this.getDollar(s2[o]).toJs(e, t + 1));
-    return { type: "environment", names: s2, values: n };
+    let s = this.names(), n = [...Array(s.length).keys()].map((o2) => e.depth && t >= e.depth ? this.getDollar(s[o2]) : this.getDollar(s[o2]).toJs(e, t + 1));
+    return { type: "environment", names: s, values: n };
   }
 };
 var V = class extends p {
-  constructor(e, t, s2) {
+  constructor(e, t, s) {
     if (e instanceof f) return G(e, t), super(e), this;
     let n = { n: 0 };
     try {
-      let { names: o, values: a } = Z(e), i = l._Rf_allocVector(W[t], a.length);
-      y(i, n), a.forEach(s2(i)), p.wrap(i).setNames(o), super(new f(i));
+      let { names: o2, values: a } = Z(e), i = l._Rf_allocVector(W[t], a.length);
+      y(i, n), a.forEach(s(i)), p.wrap(i).setNames(o2), super(new f(i));
     } finally {
       b(n.n);
     }
@@ -1579,27 +1579,27 @@ var V = class extends p {
     try {
       let t = l._Rf_lang2(new k("is.na").ptr, this.ptr);
       y(t, e);
-      let s2 = z.wrap(ie(t, x.baseEnv));
-      y(s2, e);
-      let n = s2.toTypedArray();
-      return Array.from(n).map((o) => !!o);
+      let s = z.wrap(ie(t, x.baseEnv));
+      y(s, e);
+      let n = s.toTypedArray();
+      return Array.from(n).map((o2) => !!o2);
     } finally {
       b(e.n);
     }
   }
   toArray() {
     let e = this.toTypedArray();
-    return this.detectMissing().map((t, s2) => t ? null : e[s2]);
+    return this.detectMissing().map((t, s) => t ? null : e[s]);
   }
   toObject({ allowDuplicateKey: e = true, allowEmptyKey: t = false } = {}) {
-    let s2 = this.entries(), n = s2.map(([o]) => o);
+    let s = this.entries(), n = s.map(([o2]) => o2);
     if (!e && new Set(n).size !== n.length) throw new Error("Duplicate key when converting atomic vector without allowDuplicateKey enabled");
-    if (!t && n.some((o) => !o)) throw new Error("Empty or null key when converting atomic vector without allowEmptyKey enabled");
-    return Object.fromEntries(s2.filter((o, a) => s2.findIndex((i) => i[0] === o[0]) === a));
+    if (!t && n.some((o2) => !o2)) throw new Error("Empty or null key when converting atomic vector without allowEmptyKey enabled");
+    return Object.fromEntries(s.filter((o2, a) => s.findIndex((i) => i[0] === o2[0]) === a));
   }
   entries() {
     let e = this.toArray(), t = this.names();
-    return e.map((s2, n) => [t ? t[n] : null, s2]);
+    return e.map((s, n) => [t ? t[n] : null, s]);
   }
   toJs() {
     return { type: this.type(), names: this.names(), values: this.toArray() };
@@ -1624,12 +1624,12 @@ var z = (_a3 = class extends V {
   }
   toArray() {
     let e = this.toTypedArray();
-    return this.detectMissing().map((t, s2) => t ? null : !!e[s2]);
+    return this.detectMissing().map((t, s) => t ? null : !!e[s]);
   }
 }, _e2 = new WeakMap(), __privateAdd(_a3, _e2, (e) => {
-  let t = l._LOGICAL(e), s2 = l.getValue(l._R_NaInt, "i32");
-  return (n, o) => {
-    l.setValue(t + 4 * o, n === null ? s2 : Number(n), "i32");
+  let t = l._LOGICAL(e), s = l.getValue(l._R_NaInt, "i32");
+  return (n, o2) => {
+    l.setValue(t + 4 * o2, n === null ? s : Number(n), "i32");
   };
 }), _a3);
 var _a4, _e3;
@@ -1650,9 +1650,9 @@ var Ke = (_a4 = class extends V {
     return new Int32Array(l.HEAP32.subarray(l._INTEGER(this.ptr) / 4, l._INTEGER(this.ptr) / 4 + this.length));
   }
 }, _e3 = new WeakMap(), __privateAdd(_a4, _e3, (e) => {
-  let t = l._INTEGER(e), s2 = l.getValue(l._R_NaInt, "i32");
-  return (n, o) => {
-    l.setValue(t + 4 * o, n === null ? s2 : Math.round(Number(n)), "i32");
+  let t = l._INTEGER(e), s = l.getValue(l._R_NaInt, "i32");
+  return (n, o2) => {
+    l.setValue(t + 4 * o2, n === null ? s : Math.round(Number(n)), "i32");
   };
 }), _a4);
 var _a5, _e4;
@@ -1673,9 +1673,9 @@ var ye = (_a5 = class extends V {
     return new Float64Array(l.HEAPF64.subarray(l._REAL(this.ptr) / 8, l._REAL(this.ptr) / 8 + this.length));
   }
 }, _e4 = new WeakMap(), __privateAdd(_a5, _e4, (e) => {
-  let t = l._REAL(e), s2 = l.getValue(l._R_NaReal, "double");
-  return (n, o) => {
-    l.setValue(t + 8 * o, n === null ? s2 : n, "double");
+  let t = l._REAL(e), s = l.getValue(l._R_NaReal, "double");
+  return (n, o2) => {
+    l.setValue(t + 8 * o2, n === null ? s : n, "double");
   };
 }), _a5);
 var _a6, _e5;
@@ -1697,12 +1697,12 @@ var ve = (_a6 = class extends V {
   }
   toArray() {
     let e = this.toTypedArray();
-    return this.detectMissing().map((t, s2) => t ? null : { re: e[2 * s2], im: e[2 * s2 + 1] });
+    return this.detectMissing().map((t, s) => t ? null : { re: e[2 * s], im: e[2 * s + 1] });
   }
 }, _e5 = new WeakMap(), __privateAdd(_a6, _e5, (e) => {
-  let t = l._COMPLEX(e), s2 = l.getValue(l._R_NaReal, "double");
-  return (n, o) => {
-    l.setValue(t + 8 * (2 * o), n === null ? s2 : n.re, "double"), l.setValue(t + 8 * (2 * o + 1), n === null ? s2 : n.im, "double");
+  let t = l._COMPLEX(e), s = l.getValue(l._R_NaReal, "double");
+  return (n, o2) => {
+    l.setValue(t + 8 * (2 * o2), n === null ? s : n.re, "double"), l.setValue(t + 8 * (2 * o2 + 1), n === null ? s : n.im, "double");
   };
 }), _a6);
 var _a7, _e6;
@@ -1725,13 +1725,13 @@ var N = (_a7 = class extends V {
   toArray() {
     let e = l._vmaxget();
     try {
-      return this.detectMissing().map((t, s2) => t ? null : l.UTF8ToString(l._Rf_translateCharUTF8(l._STRING_ELT(this.ptr, s2))));
+      return this.detectMissing().map((t, s) => t ? null : l.UTF8ToString(l._Rf_translateCharUTF8(l._STRING_ELT(this.ptr, s))));
     } finally {
       l._vmaxset(e);
     }
   }
-}, _e6 = new WeakMap(), __privateAdd(_a7, _e6, (e) => (t, s2) => {
-  t === null ? l._SET_STRING_ELT(e, s2, x.naString.ptr) : l._SET_STRING_ELT(e, s2, new he(t).ptr);
+}, _e6 = new WeakMap(), __privateAdd(_a7, _e6, (e) => (t, s) => {
+  t === null ? l._SET_STRING_ELT(e, s, x.naString.ptr) : l._SET_STRING_ELT(e, s, new he(t).ptr);
 }), _a7);
 var _a8, _e7;
 var Pe = (_a8 = class extends V {
@@ -1752,8 +1752,8 @@ var Pe = (_a8 = class extends V {
   }
 }, _e7 = new WeakMap(), __privateAdd(_a8, _e7, (e) => {
   let t = l._RAW(e);
-  return (s2, n) => {
-    l.setValue(t + n, Number(s2), "i8");
+  return (s, n) => {
+    l.setValue(t + n, Number(s), "i8");
   };
 }), _a8);
 function Z(r5) {
@@ -1819,7 +1819,7 @@ async function connect(scope, clientPort, asgiFunc) {
     return fromClientQueue.dequeue();
   }
   async function toClient(event) {
-    event = Object.fromEntries(event.toJs());
+    event = event.toJs({ dict_converter: Object.fromEntries });
     if (event.type === "http.response.start") {
       clientPort.postMessage({
         type: event.type,
@@ -1974,7 +1974,7 @@ async function connect2(path, conn, asgiFunc) {
     return await fromClientQueue.dequeue();
   }
   async function toClient(event) {
-    event = Object.fromEntries(event.toJs());
+    event = event.toJs({ dict_converter: Object.fromEntries });
     if (event.type === "websocket.accept") {
       conn.accept();
     } else if (event.type === "websocket.send") {
@@ -2007,15 +2007,73 @@ async function connect2(path, conn, asgiFunc) {
   await asgiFunc(scope, fromClient, toClient);
 }
 
+// src/package-downloads.ts
+var PACKAGE_FILE_RE = /\.(whl|zip)$/i;
+function requestPath(input) {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  return url.split(/[?#]/)[0];
+}
+function isPackageFile(input) {
+  return PACKAGE_FILE_RE.test(requestPath(input));
+}
+async function drain(response) {
+  const reader = response.body?.getReader();
+  if (!reader) return;
+  while (!(await reader.read()).done) {
+  }
+}
+function countPackageDownloads(baseFetch, onChange, isCounting = () => true) {
+  const counts = { started: 0, finished: 0 };
+  const report = () => onChange({ ...counts });
+  const finish = () => {
+    counts.finished++;
+    report();
+  };
+  return async (input, init) => {
+    if (!isCounting() || !isPackageFile(input)) return baseFetch(input, init);
+    counts.started++;
+    report();
+    let response;
+    try {
+      response = await baseFetch(input, init);
+    } catch (e) {
+      finish();
+      throw e;
+    }
+    drain(response.clone()).then(finish, finish);
+    return response;
+  };
+}
+function createCountingSwitch() {
+  let counting = true;
+  let latest = null;
+  const isOlder = (runId) => runId !== null && latest !== null && runId < latest;
+  return {
+    isCounting: () => counting,
+    onStage(stage, runId) {
+      if (isOlder(runId)) return;
+      if (runId !== null) latest = runId;
+      counting = stage !== "app-run";
+    },
+    onStartEnded(runId) {
+      if (isOlder(runId)) return;
+      counting = false;
+    }
+  };
+}
+
 // src/postable-error.ts
 function errorToPostableErrorObject(e) {
+  if (!(e instanceof Error)) {
+    return {
+      message: "An unknown error occured",
+      name: e?.name ?? "Error"
+    };
+  }
   const errObj = {
     message: "An unknown error occured",
     name: e.name
   };
-  if (!(e instanceof Error)) {
-    return errObj;
-  }
   errObj.message = e.message;
   if (e.stack) {
     errObj.stack = e.stack;
@@ -2025,338 +2083,381 @@ function errorToPostableErrorObject(e) {
 
 // src/pyodide/pyodide.js
 var Q = Object.defineProperty;
-var s = (e, t) => Q(e, "name", { value: t, configurable: true });
-var R = ((e) => typeof __require < "u" ? __require : typeof Proxy < "u" ? new Proxy(e, { get: (t, o) => (typeof __require < "u" ? __require : t)[o] }) : e)(function(e) {
+var o = (e, t) => Q(e, "name", { value: t, configurable: true });
+var R = ((e) => typeof __require < "u" ? __require : typeof Proxy < "u" ? new Proxy(e, { get: (t, n) => (typeof __require < "u" ? __require : t)[n] }) : e)(function(e) {
   if (typeof __require < "u") return __require.apply(this, arguments);
-  throw new Error('Dynamic require of "' + e + '" is not supported');
+  throw Error('Dynamic require of "' + e + '" is not supported');
 });
+var W2 = (() => {
+  for (var e = new Uint8Array(128), t = 0; t < 64; t++) e[t < 26 ? t + 65 : t < 52 ? t + 71 : t < 62 ? t - 4 : t * 4 - 205] = t;
+  return (n) => {
+    for (var i = n.length, s = new Uint8Array((i - (n[i - 1] == "=") - (n[i - 2] == "=")) * 3 / 4 | 0), r5 = 0, a = 0; r5 < i; ) {
+      var c = e[n.charCodeAt(r5++)], l2 = e[n.charCodeAt(r5++)], d = e[n.charCodeAt(r5++)], u = e[n.charCodeAt(r5++)];
+      s[a++] = c << 2 | l2 >> 4, s[a++] = l2 << 4 | d >> 2, s[a++] = d << 6 | u;
+    }
+    return s;
+  };
+})();
 function Z2(e) {
   return !isNaN(parseFloat(e)) && isFinite(e);
 }
-s(Z2, "_isNumber");
-function E(e) {
+o(Z2, "_isNumber");
+function P2(e) {
   return e.charAt(0).toUpperCase() + e.substring(1);
 }
-s(E, "_capitalize");
-function O(e) {
+o(P2, "_capitalize");
+function D(e) {
   return function() {
     return this[e];
   };
 }
-s(O, "_getter");
-var w = ["isConstructor", "isEval", "isNative", "isToplevel"];
-var N2 = ["columnNumber", "lineNumber"];
-var _ = ["fileName", "functionName", "source"];
+o(D, "_getter");
+var N2 = ["isConstructor", "isEval", "isNative", "isToplevel"];
+var I = ["columnNumber", "lineNumber"];
+var S = ["fileName", "functionName", "source"];
 var ee = ["args"];
 var te = ["evalOrigin"];
-var P2 = w.concat(N2, _, ee, te);
+var F2 = N2.concat(I, S, ee, te);
 function p2(e) {
-  if (e) for (var t = 0; t < P2.length; t++) e[P2[t]] !== void 0 && this["set" + E(P2[t])](e[P2[t]]);
+  if (e) for (var t = 0; t < F2.length; t++) e[F2[t]] !== void 0 && this["set" + P2(F2[t])](e[F2[t]]);
 }
-s(p2, "StackFrame");
-p2.prototype = { getArgs: function() {
+o(p2, "StackFrame");
+p2.prototype = { getArgs: o(function() {
   return this.args;
-}, setArgs: function(e) {
+}, "getArgs"), setArgs: o(function(e) {
   if (Object.prototype.toString.call(e) !== "[object Array]") throw new TypeError("Args must be an Array");
   this.args = e;
-}, getEvalOrigin: function() {
+}, "setArgs"), getEvalOrigin: o(function() {
   return this.evalOrigin;
-}, setEvalOrigin: function(e) {
+}, "getEvalOrigin"), setEvalOrigin: o(function(e) {
   if (e instanceof p2) this.evalOrigin = e;
   else if (e instanceof Object) this.evalOrigin = new p2(e);
   else throw new TypeError("Eval Origin must be an Object or StackFrame");
-}, toString: function() {
-  var e = this.getFileName() || "", t = this.getLineNumber() || "", o = this.getColumnNumber() || "", r5 = this.getFunctionName() || "";
-  return this.getIsEval() ? e ? "[eval] (" + e + ":" + t + ":" + o + ")" : "[eval]:" + t + ":" + o : r5 ? r5 + " (" + e + ":" + t + ":" + o + ")" : e + ":" + t + ":" + o;
-} };
-p2.fromString = s(function(t) {
-  var o = t.indexOf("("), r5 = t.lastIndexOf(")"), a = t.substring(0, o), n = t.substring(o + 1, r5).split(","), i = t.substring(r5 + 1);
-  if (i.indexOf("@") === 0) var c = /@(.+?)(?::(\d+))?(?::(\d+))?$/.exec(i, ""), l2 = c[1], d = c[2], u = c[3];
-  return new p2({ functionName: a, args: n || void 0, fileName: l2, lineNumber: d || void 0, columnNumber: u || void 0 });
+}, "setEvalOrigin"), toString: o(function() {
+  var e = this.getFileName() || "", t = this.getLineNumber() || "", n = this.getColumnNumber() || "", i = this.getFunctionName() || "";
+  return this.getIsEval() ? e ? "[eval] (" + e + ":" + t + ":" + n + ")" : "[eval]:" + t + ":" + n : i ? i + " (" + e + ":" + t + ":" + n + ")" : e + ":" + t + ":" + n;
+}, "toString") };
+p2.fromString = o(function(t) {
+  var n = t.indexOf("("), i = t.lastIndexOf(")"), s = t.substring(0, n), r5 = t.substring(n + 1, i).split(","), a = t.substring(i + 1);
+  if (a.indexOf("@") === 0) var c = /@(.+?)(?::(\d+))?(?::(\d+))?$/.exec(a, ""), l2 = c[1], d = c[2], u = c[3];
+  return new p2({ functionName: s, args: r5 || void 0, fileName: l2, lineNumber: d || void 0, columnNumber: u || void 0 });
 }, "StackFrame$$fromString");
-for (b2 = 0; b2 < w.length; b2++) p2.prototype["get" + E(w[b2])] = O(w[b2]), p2.prototype["set" + E(w[b2])] = /* @__PURE__ */ function(e) {
+for (v = 0; v < N2.length; v++) p2.prototype["get" + P2(N2[v])] = D(N2[v]), p2.prototype["set" + P2(N2[v])] = /* @__PURE__ */ function(e) {
   return function(t) {
     this[e] = !!t;
   };
-}(w[b2]);
-var b2;
-for (v = 0; v < N2.length; v++) p2.prototype["get" + E(N2[v])] = O(N2[v]), p2.prototype["set" + E(N2[v])] = /* @__PURE__ */ function(e) {
+}(N2[v]);
+var v;
+for (b2 = 0; b2 < I.length; b2++) p2.prototype["get" + P2(I[b2])] = D(I[b2]), p2.prototype["set" + P2(I[b2])] = /* @__PURE__ */ function(e) {
   return function(t) {
     if (!Z2(t)) throw new TypeError(e + " must be a Number");
     this[e] = Number(t);
   };
-}(N2[v]);
-var v;
-for (h2 = 0; h2 < _.length; h2++) p2.prototype["get" + E(_[h2])] = O(_[h2]), p2.prototype["set" + E(_[h2])] = /* @__PURE__ */ function(e) {
+}(I[b2]);
+var b2;
+for (E = 0; E < S.length; E++) p2.prototype["get" + P2(S[E])] = D(S[E]), p2.prototype["set" + P2(S[E])] = /* @__PURE__ */ function(e) {
   return function(t) {
     this[e] = String(t);
   };
-}(_[h2]);
-var h2;
-var k2 = p2;
+}(S[E]);
+var E;
+var A2 = p2;
 function ne() {
   var e = /^\s*at .*(\S+:\d+|\(native\))/m, t = /^(eval@)?(\[native code])?$/;
-  return { parse: s(function(r5) {
-    if (r5.stack && r5.stack.match(e)) return this.parseV8OrIE(r5);
-    if (r5.stack) return this.parseFFOrSafari(r5);
+  return { parse: o(function(i) {
+    if (i.stack && i.stack.match(e)) return this.parseV8OrIE(i);
+    if (i.stack) return this.parseFFOrSafari(i);
     throw new Error("Cannot parse given Error object");
-  }, "ErrorStackParser$$parse"), extractLocation: s(function(r5) {
-    if (r5.indexOf(":") === -1) return [r5];
-    var a = /(.+?)(?::(\d+))?(?::(\d+))?$/, n = a.exec(r5.replace(/[()]/g, ""));
-    return [n[1], n[2] || void 0, n[3] || void 0];
-  }, "ErrorStackParser$$extractLocation"), parseV8OrIE: s(function(r5) {
-    var a = r5.stack.split(`
-`).filter(function(n) {
-      return !!n.match(e);
+  }, "ErrorStackParser$$parse"), extractLocation: o(function(i) {
+    if (i.indexOf(":") === -1) return [i];
+    var s = /(.+?)(?::(\d+))?(?::(\d+))?$/, r5 = s.exec(i.replace(/[()]/g, ""));
+    return [r5[1], r5[2] || void 0, r5[3] || void 0];
+  }, "ErrorStackParser$$extractLocation"), parseV8OrIE: o(function(i) {
+    var s = i.stack.split(`
+`).filter(function(r5) {
+      return !!r5.match(e);
     }, this);
-    return a.map(function(n) {
-      n.indexOf("(eval ") > -1 && (n = n.replace(/eval code/g, "eval").replace(/(\(eval at [^()]*)|(,.*$)/g, ""));
-      var i = n.replace(/^\s+/, "").replace(/\(eval code/g, "(").replace(/^.*?\s+/, ""), c = i.match(/ (\(.+\)$)/);
-      i = c ? i.replace(c[0], "") : i;
-      var l2 = this.extractLocation(c ? c[1] : i), d = c && i || void 0, u = ["eval", "<anonymous>"].indexOf(l2[0]) > -1 ? void 0 : l2[0];
-      return new k2({ functionName: d, fileName: u, lineNumber: l2[1], columnNumber: l2[2], source: n });
+    return s.map(function(r5) {
+      r5.indexOf("(eval ") > -1 && (r5 = r5.replace(/eval code/g, "eval").replace(/(\(eval at [^()]*)|(,.*$)/g, ""));
+      var a = r5.replace(/^\s+/, "").replace(/\(eval code/g, "(").replace(/^.*?\s+/, ""), c = a.match(/ (\(.+\)$)/);
+      a = c ? a.replace(c[0], "") : a;
+      var l2 = this.extractLocation(c ? c[1] : a), d = c && a || void 0, u = ["eval", "<anonymous>"].indexOf(l2[0]) > -1 ? void 0 : l2[0];
+      return new A2({ functionName: d, fileName: u, lineNumber: l2[1], columnNumber: l2[2], source: r5 });
     }, this);
-  }, "ErrorStackParser$$parseV8OrIE"), parseFFOrSafari: s(function(r5) {
-    var a = r5.stack.split(`
-`).filter(function(n) {
-      return !n.match(t);
+  }, "ErrorStackParser$$parseV8OrIE"), parseFFOrSafari: o(function(i) {
+    var s = i.stack.split(`
+`).filter(function(r5) {
+      return !r5.match(t);
     }, this);
-    return a.map(function(n) {
-      if (n.indexOf(" > eval") > -1 && (n = n.replace(/ line (\d+)(?: > eval line \d+)* > eval:\d+:\d+/g, ":$1")), n.indexOf("@") === -1 && n.indexOf(":") === -1) return new k2({ functionName: n });
-      var i = /((.*".+"[^@]*)?[^@]*)(?:@)/, c = n.match(i), l2 = c && c[1] ? c[1] : void 0, d = this.extractLocation(n.replace(i, ""));
-      return new k2({ functionName: l2, fileName: d[0], lineNumber: d[1], columnNumber: d[2], source: n });
+    return s.map(function(r5) {
+      if (r5.indexOf(" > eval") > -1 && (r5 = r5.replace(/ line (\d+)(?: > eval line \d+)* > eval:\d+:\d+/g, ":$1")), r5.indexOf("@") === -1 && r5.indexOf(":") === -1) return new A2({ functionName: r5 });
+      var a = /((.*".+"[^@]*)?[^@]*)(?:@)/, c = r5.match(a), l2 = c && c[1] ? c[1] : void 0, d = this.extractLocation(r5.replace(a, ""));
+      return new A2({ functionName: l2, fileName: d[0], lineNumber: d[1], columnNumber: d[2], source: r5 });
     }, this);
   }, "ErrorStackParser$$parseFFOrSafari") };
 }
-s(ne, "ErrorStackParser");
+o(ne, "ErrorStackParser");
 var re = new ne();
 var M = re;
-var g2 = typeof process == "object" && typeof process.versions == "object" && typeof process.versions.node == "string" && !process.browser;
-var A2 = g2 && typeof module < "u" && typeof module.exports < "u" && typeof R < "u" && typeof __dirname < "u";
-var W2 = g2 && !A2;
-var Ne = typeof globalThis.Bun < "u";
-var ie2 = typeof Deno < "u";
-var B = !g2 && !ie2;
-var $ = B && typeof window == "object" && typeof document == "object" && typeof document.createElement == "function" && "sessionStorage" in window && typeof importScripts != "function";
-var j = B && typeof importScripts == "function" && typeof self == "object";
-var _e8 = typeof navigator == "object" && typeof navigator.userAgent == "string" && navigator.userAgent.indexOf("Chrome") == -1 && navigator.userAgent.indexOf("Safari") > -1;
-var z2;
-var D;
-var V2;
-var H2;
+function ie2() {
+  if (typeof API < "u" && API !== globalThis.API) return API.runtimeEnv;
+  let e = typeof Bun < "u", t = typeof Deno < "u", n = typeof process == "object" && typeof process.versions == "object" && typeof process.versions.node == "string" && !process.browser, i = typeof navigator == "object" && typeof navigator.userAgent == "string" && navigator.userAgent.indexOf("Chrome") === -1 && navigator.userAgent.indexOf("Safari") > -1, s = typeof read == "function" && typeof load == "function", r5 = typeof navigator == "object" && navigator.userAgent?.includes("Cloudflare-Workers");
+  return oe2({ IN_BUN: e, IN_DENO: t, IN_NODE: n, IN_SAFARI: i, IN_SHELL: s, IN_WORKERD: r5 });
+}
+o(ie2, "getGlobalRuntimeEnv");
+var f2 = ie2();
+function oe2(e) {
+  let t = e.IN_NODE && typeof module < "u" && module.exports && typeof R == "function" && typeof __dirname == "string", n = e.IN_NODE && !t, i = !e.IN_NODE && !e.IN_DENO && !e.IN_BUN, s = i && typeof window < "u" && typeof window.document < "u" && typeof document.createElement == "function" && "sessionStorage" in window && typeof globalThis.importScripts != "function", r5 = i && typeof globalThis.WorkerGlobalScope < "u" && typeof globalThis.self < "u" && globalThis.self instanceof globalThis.WorkerGlobalScope;
+  if (r5 && ae2()) throw new Error("Classic web workers are not supported");
+  let a = { ...e, IN_BROWSER: i, IN_BROWSER_MAIN_THREAD: s, IN_BROWSER_WEB_WORKER: r5, IN_NODE_COMMONJS: t, IN_NODE_ESM: n };
+  if (!(a.IN_BROWSER_MAIN_THREAD || a.IN_BROWSER_WEB_WORKER || a.IN_NODE || a.IN_SHELL || a.IN_WORKERD)) throw new Error(`Cannot determine runtime environment: ${JSON.stringify(a)}`);
+  return a;
+}
+o(oe2, "calculateDerivedFlags");
+function ae2() {
+  try {
+    return globalThis.importScripts("data:text/javascript,"), true;
+  } catch {
+    return false;
+  }
+}
+o(ae2, "isClassicWorker");
+var $;
+var x2;
+var se;
+var B;
 var L;
-async function T() {
-  if (!g2 || (z2 = (await import("node:url")).default, H2 = await import("node:fs"), L = await import("node:fs/promises"), V2 = (await import("node:vm")).default, D = await import("node:path"), U2 = D.sep, typeof R < "u")) return;
-  let e = H2, t = await import("node:crypto"), o = await Promise.resolve().then(() => __toESM(require_browser())), r5 = await import("node:child_process"), a = { fs: e, crypto: t, ws: o, child_process: r5 };
-  globalThis.require = function(n) {
-    return a[n];
+async function C() {
+  if (!f2.IN_NODE || ($ = (await import("node:url")).default, B = await import("node:fs"), L = await import("node:fs/promises"), se = (await import("node:vm")).default, x2 = await import("node:path"), T = x2.sep, typeof R < "u")) return;
+  let e = B, t = await import("node:crypto"), n = await Promise.resolve().then(() => __toESM(require_browser())), i = await import("node:child_process"), s = { fs: e, crypto: t, ws: n, child_process: i };
+  globalThis.require = function(r5) {
+    return s[r5];
   };
 }
-s(T, "initNodeModules");
-function oe2(e, t) {
-  return D.resolve(t || ".", e);
+o(C, "initNodeModules");
+function le2(e, t) {
+  return x2.resolve(t || ".", e);
 }
-s(oe2, "node_resolvePath");
-function ae2(e, t) {
+o(le2, "node_resolvePath");
+function ce2(e, t) {
   return t === void 0 && (t = location), new URL(e, t).toString();
 }
-s(ae2, "browser_resolvePath");
-var x2;
-g2 ? x2 = oe2 : x2 = ae2;
-var U2;
-g2 || (U2 = "/");
-function se(e, t) {
-  return e.startsWith("file://") && (e = e.slice(7)), e.includes("://") ? { response: fetch(e) } : { binary: L.readFile(e).then((o) => new Uint8Array(o.buffer, o.byteOffset, o.byteLength)) };
+o(ce2, "browser_resolvePath");
+var w;
+f2.IN_NODE ? w = le2 : f2.IN_SHELL ? w = o((e) => e, "resolvePath") : w = ce2;
+var T;
+f2.IN_NODE || (T = "/");
+function de2(e, t) {
+  return e.startsWith("file://") && (e = e.slice(7)), e.includes("://") ? { response: fetch(e) } : { binary: L.readFile(e).then((n) => new Uint8Array(n.buffer, n.byteOffset, n.byteLength)) };
 }
-s(se, "node_getBinaryResponse");
-function ce2(e, t) {
-  let o = new URL(e, location);
-  return { response: fetch(o, t ? { integrity: t } : {}) };
+o(de2, "node_getBinaryResponse");
+function ue2(e, t) {
+  if (e.startsWith("file://") && (e = e.slice(7)), e.includes("://")) throw new Error("Shell cannot fetch urls");
+  return { binary: Promise.resolve(new Uint8Array(readbuffer(e))) };
 }
-s(ce2, "browser_getBinaryResponse");
-var F2;
-g2 ? F2 = se : F2 = ce2;
-async function q(e, t) {
-  let { response: o, binary: r5 } = F2(e, t);
-  if (r5) return r5;
-  let a = await o;
-  if (!a.ok) throw new Error(`Failed to load '${e}': request failed.`);
-  return new Uint8Array(await a.arrayBuffer());
+o(ue2, "shell_getBinaryResponse");
+function fe2(e, t) {
+  let n = new URL(e, location);
+  return { response: fetch(n, t ? { integrity: t } : {}) };
 }
-s(q, "loadBinaryFile");
-var I;
-if ($) I = s(async (e) => await import(e), "loadScript");
-else if (j) I = s(async (e) => {
-  try {
-    globalThis.importScripts(e);
-  } catch (t) {
-    if (t instanceof TypeError) await import(e);
-    else throw t;
-  }
-}, "loadScript");
-else if (g2) I = le2;
-else throw new Error("Cannot determine runtime environment");
-async function le2(e) {
-  e.startsWith("file://") && (e = e.slice(7)), e.includes("://") ? V2.runInThisContext(await (await fetch(e)).text()) : await import(z2.pathToFileURL(e).href);
+o(fe2, "browser_getBinaryResponse");
+var _;
+f2.IN_NODE ? _ = de2 : f2.IN_SHELL ? _ = ue2 : _ = fe2;
+async function j(e, t) {
+  let { response: n, binary: i } = _(e, t);
+  if (i) return i;
+  let s = await n;
+  if (!s.ok) throw new Error(`Failed to load '${e}': request failed.`);
+  return new Uint8Array(await s.arrayBuffer());
 }
-s(le2, "nodeLoadScript");
-async function J(e) {
-  if (g2) {
-    await T();
+o(j, "loadBinaryFile");
+var O;
+f2.IN_NODE ? O = me : O = o(async (e) => await import(e), "loadScript");
+async function me(e) {
+  return e.startsWith("file://") && (e = e.slice(7)), e.includes("://") ? await import(e) : await import($.pathToFileURL(e).href);
+}
+o(me, "nodeLoadScript");
+async function H2(e) {
+  if (f2.IN_NODE) {
+    await C();
     let t = await L.readFile(e, { encoding: "utf8" });
+    return JSON.parse(t);
+  } else if (f2.IN_SHELL) {
+    let t = read(e);
     return JSON.parse(t);
   } else return await (await fetch(e)).json();
 }
-s(J, "loadLockFile");
-async function K() {
-  if (A2) return __dirname;
+o(H2, "loadLockFile");
+async function J() {
+  if (f2.IN_NODE_COMMONJS) return __dirname;
   let e;
   try {
     throw new Error();
-  } catch (r5) {
-    e = r5;
+  } catch (i) {
+    e = i;
   }
   let t = M.parse(e)[0].fileName;
-  if (g2 && !t.startsWith("file://") && (t = `file://${t}`), W2) {
-    let r5 = await import("node:path");
-    return (await import("node:url")).fileURLToPath(r5.dirname(t));
+  if (f2.IN_NODE && !t.startsWith("file://") && (t = `file://${t}`), f2.IN_NODE_ESM) {
+    let i = await import("node:path");
+    return (await import("node:url")).fileURLToPath(i.dirname(t));
   }
-  let o = t.lastIndexOf(U2);
-  if (o === -1) throw new Error("Could not extract indexURL path from pyodide module location");
-  return t.slice(0, o);
+  let n = t.lastIndexOf(T);
+  if (n === -1) throw new Error("Could not extract indexURL path from pyodide module location. Please pass the indexURL explicitly to loadPyodide.");
+  return t.slice(0, n);
 }
-s(K, "calculateDirname");
-function Y2(e) {
-  let t = e.FS, o = e.FS.filesystems.MEMFS, r5 = e.PATH, a = { DIR_MODE: 16895, FILE_MODE: 33279, mount: function(n) {
-    if (!n.opts.fileSystemHandle) throw new Error("opts.fileSystemHandle is required");
-    return o.mount.apply(null, arguments);
-  }, syncfs: async (n, i, c) => {
+o(J, "calculateDirname");
+function V2(e) {
+  return e.substring(0, e.lastIndexOf("/") + 1) || globalThis.location?.toString() || ".";
+}
+o(V2, "calculateInstallBaseUrl");
+function z2(e) {
+  let t = e.FS, n = e.FS.filesystems.MEMFS, i = e.PATH, s = { DIR_MODE: 16895, FILE_MODE: 33279, mount: o(function(r5) {
+    if (!r5.opts.fileSystemHandle) throw new Error("opts.fileSystemHandle is required");
+    return n.mount.apply(null, arguments);
+  }, "mount"), syncfs: o(async (r5, a, c) => {
     try {
-      let l2 = a.getLocalSet(n), d = await a.getRemoteSet(n), u = i ? d : l2, m = i ? l2 : d;
-      await a.reconcile(n, u, m), c(null);
+      let l2 = s.getLocalSet(r5), d = await s.getRemoteSet(r5), u = a ? d : l2, y2 = a ? l2 : d;
+      await s.reconcile(r5, u, y2), c(null);
     } catch (l2) {
       c(l2);
     }
-  }, getLocalSet: (n) => {
-    let i = /* @__PURE__ */ Object.create(null);
+  }, "syncfs"), getLocalSet: o((r5) => {
+    let a = /* @__PURE__ */ Object.create(null);
     function c(u) {
       return u !== "." && u !== "..";
     }
-    s(c, "isRealDir");
+    o(c, "isRealDir");
     function l2(u) {
-      return (m) => r5.join2(u, m);
+      return (y2) => i.join2(u, y2);
     }
-    s(l2, "toAbsolute");
-    let d = t.readdir(n.mountpoint).filter(c).map(l2(n.mountpoint));
+    o(l2, "toAbsolute");
+    let d = t.readdir(r5.mountpoint).filter(c).map(l2(r5.mountpoint));
     for (; d.length; ) {
-      let u = d.pop(), m = t.stat(u);
-      t.isDir(m.mode) && d.push.apply(d, t.readdir(u).filter(c).map(l2(u))), i[u] = { timestamp: m.mtime, mode: m.mode };
+      let u = d.pop(), y2 = t.stat(u);
+      t.isDir(y2.mode) && d.push.apply(d, t.readdir(u).filter(c).map(l2(u))), a[u] = { timestamp: y2.mtime, mode: y2.mode };
     }
-    return { type: "local", entries: i };
-  }, getRemoteSet: async (n) => {
-    let i = /* @__PURE__ */ Object.create(null), c = await de2(n.opts.fileSystemHandle);
-    for (let [l2, d] of c) l2 !== "." && (i[r5.join2(n.mountpoint, l2)] = { timestamp: d.kind === "file" ? new Date((await d.getFile()).lastModified) : /* @__PURE__ */ new Date(), mode: d.kind === "file" ? a.FILE_MODE : a.DIR_MODE });
-    return { type: "remote", entries: i, handles: c };
-  }, loadLocalEntry: (n) => {
-    let c = t.lookupPath(n).node, l2 = t.stat(n);
+    return { type: "local", entries: a };
+  }, "getLocalSet"), getRemoteSet: o(async (r5) => {
+    let a = /* @__PURE__ */ Object.create(null), c = await pe2(r5.opts.fileSystemHandle);
+    for (let [l2, d] of c) l2 !== "." && (a[i.join2(r5.mountpoint, l2)] = { timestamp: d.kind === "file" ? new Date((await d.getFile()).lastModified) : /* @__PURE__ */ new Date(), mode: d.kind === "file" ? s.FILE_MODE : s.DIR_MODE });
+    return { type: "remote", entries: a, handles: c };
+  }, "getRemoteSet"), loadLocalEntry: o((r5) => {
+    let c = t.lookupPath(r5, {}).node, l2 = t.stat(r5);
     if (t.isDir(l2.mode)) return { timestamp: l2.mtime, mode: l2.mode };
-    if (t.isFile(l2.mode)) return c.contents = o.getFileDataAsTypedArray(c), { timestamp: l2.mtime, mode: l2.mode, contents: c.contents };
+    if (t.isFile(l2.mode)) return c.contents = n.getFileDataAsTypedArray(c), { timestamp: l2.mtime, mode: l2.mode, contents: c.contents };
     throw new Error("node type not supported");
-  }, storeLocalEntry: (n, i) => {
-    if (t.isDir(i.mode)) t.mkdirTree(n, i.mode);
-    else if (t.isFile(i.mode)) t.writeFile(n, i.contents, { canOwn: true });
+  }, "loadLocalEntry"), storeLocalEntry: o((r5, a) => {
+    if (t.isDir(a.mode)) t.mkdirTree(r5, a.mode);
+    else if (t.isFile(a.mode)) t.writeFile(r5, a.contents, { canOwn: true });
     else throw new Error("node type not supported");
-    t.chmod(n, i.mode), t.utime(n, i.timestamp, i.timestamp);
-  }, removeLocalEntry: (n) => {
-    var i = t.stat(n);
-    t.isDir(i.mode) ? t.rmdir(n) : t.isFile(i.mode) && t.unlink(n);
-  }, loadRemoteEntry: async (n) => {
-    if (n.kind === "file") {
-      let i = await n.getFile();
-      return { contents: new Uint8Array(await i.arrayBuffer()), mode: a.FILE_MODE, timestamp: new Date(i.lastModified) };
+    t.chmod(r5, a.mode), t.utime(r5, a.timestamp, a.timestamp);
+  }, "storeLocalEntry"), removeLocalEntry: o((r5) => {
+    var a = t.stat(r5);
+    t.isDir(a.mode) ? t.rmdir(r5) : t.isFile(a.mode) && t.unlink(r5);
+  }, "removeLocalEntry"), loadRemoteEntry: o(async (r5) => {
+    if (r5.kind === "file") {
+      let a = await r5.getFile();
+      return { contents: new Uint8Array(await a.arrayBuffer()), mode: s.FILE_MODE, timestamp: new Date(a.lastModified) };
     } else {
-      if (n.kind === "directory") return { mode: a.DIR_MODE, timestamp: /* @__PURE__ */ new Date() };
-      throw new Error("unknown kind: " + n.kind);
+      if (r5.kind === "directory") return { mode: s.DIR_MODE, timestamp: /* @__PURE__ */ new Date() };
+      throw new Error("unknown kind: " + r5.kind);
     }
-  }, storeRemoteEntry: async (n, i, c) => {
-    let l2 = n.get(r5.dirname(i)), d = t.isFile(c.mode) ? await l2.getFileHandle(r5.basename(i), { create: true }) : await l2.getDirectoryHandle(r5.basename(i), { create: true });
+  }, "loadRemoteEntry"), storeRemoteEntry: o(async (r5, a, c) => {
+    let l2 = r5.get(i.dirname(a)), d = t.isFile(c.mode) ? await l2.getFileHandle(i.basename(a), { create: true }) : await l2.getDirectoryHandle(i.basename(a), { create: true });
     if (d.kind === "file") {
       let u = await d.createWritable();
       await u.write(c.contents), await u.close();
     }
-    n.set(i, d);
-  }, removeRemoteEntry: async (n, i) => {
-    await n.get(r5.dirname(i)).removeEntry(r5.basename(i)), n.delete(i);
-  }, reconcile: async (n, i, c) => {
+    r5.set(a, d);
+  }, "storeRemoteEntry"), removeRemoteEntry: o(async (r5, a) => {
+    await r5.get(i.dirname(a)).removeEntry(i.basename(a)), r5.delete(a);
+  }, "removeRemoteEntry"), reconcile: o(async (r5, a, c) => {
     let l2 = 0, d = [];
-    Object.keys(i.entries).forEach(function(f2) {
-      let y2 = i.entries[f2], S = c.entries[f2];
-      (!S || t.isFile(y2.mode) && y2.timestamp.getTime() > S.timestamp.getTime()) && (d.push(f2), l2++);
+    Object.keys(a.entries).forEach(function(m) {
+      let g2 = a.entries[m], h2 = c.entries[m];
+      (!h2 || t.isFile(g2.mode) && g2.timestamp.getTime() > h2.timestamp.getTime()) && (d.push(m), l2++);
     }), d.sort();
     let u = [];
-    if (Object.keys(c.entries).forEach(function(f2) {
-      i.entries[f2] || (u.push(f2), l2++);
+    if (Object.keys(c.entries).forEach(function(m) {
+      a.entries[m] || (u.push(m), l2++);
     }), u.sort().reverse(), !l2) return;
-    let m = i.type === "remote" ? i.handles : c.handles;
-    for (let f2 of d) {
-      let y2 = r5.normalize(f2.replace(n.mountpoint, "/")).substring(1);
+    let y2 = a.type === "remote" ? a.handles : c.handles;
+    for (let m of d) {
+      let g2 = i.normalize(m.replace(r5.mountpoint, "/")).substring(1);
       if (c.type === "local") {
-        let S = m.get(y2), X = await a.loadRemoteEntry(S);
-        a.storeLocalEntry(f2, X);
+        let h2 = y2.get(g2), X = await s.loadRemoteEntry(h2);
+        s.storeLocalEntry(m, X);
       } else {
-        let S = a.loadLocalEntry(f2);
-        await a.storeRemoteEntry(m, y2, S);
+        let h2 = s.loadLocalEntry(m);
+        await s.storeRemoteEntry(y2, g2, h2);
       }
     }
-    for (let f2 of u) if (c.type === "local") a.removeLocalEntry(f2);
+    for (let m of u) if (c.type === "local") s.removeLocalEntry(m);
     else {
-      let y2 = r5.normalize(f2.replace(n.mountpoint, "/")).substring(1);
-      await a.removeRemoteEntry(m, y2);
+      let g2 = i.normalize(m.replace(r5.mountpoint, "/")).substring(1);
+      await s.removeRemoteEntry(y2, g2);
     }
-  } };
-  e.FS.filesystems.NATIVEFS_ASYNC = a;
+  }, "reconcile") };
+  e.FS.filesystems.NATIVEFS_ASYNC = s;
 }
-s(Y2, "initializeNativeFS");
-var de2 = s(async (e) => {
+o(z2, "initializeNativeFS");
+var pe2 = o(async (e) => {
   let t = [];
-  async function o(a) {
-    for await (let n of a.values()) t.push(n), n.kind === "directory" && await o(n);
+  async function n(s) {
+    for await (let r5 of s.values()) t.push(r5), r5.kind === "directory" && await n(r5);
   }
-  s(o, "collect"), await o(e);
-  let r5 = /* @__PURE__ */ new Map();
-  r5.set(".", e);
-  for (let a of t) {
-    let n = (await e.resolve(a)).join("/");
-    r5.set(n, a);
+  o(n, "collect"), await n(e);
+  let i = /* @__PURE__ */ new Map();
+  i.set(".", e);
+  for (let s of t) {
+    let r5 = (await e.resolve(s)).join("/");
+    i.set(r5, s);
   }
-  return r5;
+  return i;
 }, "getFsHandles");
-function G2(e) {
-  let t = { noImageDecoding: true, noAudioDecoding: true, noWasmDecoding: false, preRun: ge(e), quit(o, r5) {
-    throw t.exited = { status: o, toThrow: r5 }, r5;
-  }, print: e.stdout, printErr: e.stderr, thisProgram: e._sysExecutable, arguments: e.args, API: { config: e }, locateFile: (o) => e.indexURL + o, instantiateWasm: ye2(e.indexURL) };
-  return t;
+var G2 = W2("AGFzbQEAAAABDANfAGAAAW9gAW8BfwMDAgECBygCE0pzdl9HZXRFcnJvcl9pbXBvcnQAAA5Kc3ZFcnJvcl9DaGVjawABChMCBwD7AQD7GwsJACAA+xr7FAAL");
+var ge = async function() {
+  if (!(globalThis.navigator && (/iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && typeof navigator.maxTouchPoints < "u" && navigator.maxTouchPoints > 1))) try {
+    let t = await WebAssembly.compile(G2);
+    return await WebAssembly.instantiate(t);
+  } catch (t) {
+    if (t instanceof WebAssembly.CompileError) return;
+    throw t;
+  }
+}();
+async function K() {
+  let e = await ge;
+  if (e) return e.exports;
+  let t = Symbol("error marker");
+  return { Jsv_GetError_import: o(() => t, "Jsv_GetError_import"), JsvError_Check: o((n) => n === t, "JsvError_Check") };
 }
-s(G2, "createSettings");
-function ue2(e) {
+o(K, "getJsvErrorImport");
+function q(e) {
+  let t = { config: e, runtimeEnv: f2 }, n = { noImageDecoding: true, noAudioDecoding: true, noWasmDecoding: false, preRun: Ne(e), print: e.stdout, printErr: e.stderr, onExit(i) {
+    n.exitCode = i;
+  }, thisProgram: e._sysExecutable, arguments: e.args, API: t, locateFile: o((i) => e.indexURL + i, "locateFile"), instantiateWasm: Ie(e.indexURL) };
+  return n;
+}
+o(q, "createSettings");
+function ve2(e) {
   return function(t) {
-    let o = "/";
+    let n = "/";
     try {
       t.FS.mkdirTree(e);
-    } catch (r5) {
-      console.error(`Error occurred while making a home directory '${e}':`), console.error(r5), console.error(`Using '${o}' for a home directory instead`), e = o;
+    } catch (i) {
+      console.error(`Error occurred while making a home directory '${e}':`), console.error(i), console.error(`Using '${n}' for a home directory instead`), e = n;
     }
     t.FS.chdir(e);
   };
 }
-s(ue2, "createHomeDirectory");
-function fe2(e) {
+o(ve2, "createHomeDirectory");
+function be(e) {
   return function(t) {
     Object.assign(t.ENV, e);
   };
 }
-s(fe2, "setEnvironment");
-function me(e) {
+o(be, "setEnvironment");
+function Ee(e) {
   return e ? [async (t) => {
     t.addRunDependency("fsInitHook");
     try {
@@ -2366,77 +2467,130 @@ function me(e) {
     }
   }] : [];
 }
-s(me, "callFsInitHook");
-function pe2(e) {
-  let t = q(e);
-  return async (o) => {
-    let r5 = o._py_version_major(), a = o._py_version_minor();
-    o.FS.mkdirTree("/lib"), o.API.sitePackages = `/lib/python${r5}.${a}/site-packages`, o.FS.mkdirTree(o.API.sitePackages), o.addRunDependency("install-stdlib");
+o(Ee, "callFsInitHook");
+function Pe2(e) {
+  let t = e.HEAPU32[e._Py_Version >>> 2], n = t >>> 24 & 255, i = t >>> 16 & 255, s = t >>> 8 & 255;
+  return [n, i, s];
+}
+o(Pe2, "computeVersionTuple");
+function he2(e) {
+  let t = j(e);
+  return async (n) => {
+    n.API.pyVersionTuple = Pe2(n);
+    let [i, s] = n.API.pyVersionTuple;
+    n.FS.mkdirTree("/lib"), n.API.sitePackages = `/lib/python${i}.${s}/site-packages`, n.FS.mkdirTree(n.API.sitePackages), n.FS.mkdirTree(`/lib/python${i}.${s}/lib-dynload`), n.addRunDependency("install-stdlib");
     try {
-      let n = await t;
-      o.FS.writeFile(`/lib/python${r5}${a}.zip`, n);
-    } catch (n) {
-      console.error("Error occurred while installing the standard library:"), console.error(n);
+      let r5 = await t;
+      n.FS.writeFile(`/lib/python${i}${s}.zip`, r5);
+    } catch (r5) {
+      console.error("Error occurred while installing the standard library:"), console.error(r5);
     } finally {
-      o.removeRunDependency("install-stdlib");
+      n.removeRunDependency("install-stdlib");
     }
   };
 }
-s(pe2, "installStdlib");
-function ge(e) {
+o(he2, "installStdlib");
+function Ne(e) {
   let t;
-  return e.stdLibURL != null ? t = e.stdLibURL : t = e.indexURL + "python_stdlib.zip", [...me(e.fsInit), pe2(t), ue2(e.env.HOME), fe2(e.env), Y2];
+  return e.stdLibURL != null ? t = e.stdLibURL : t = e.indexURL + "python_stdlib.zip", [he2(t), ve2(e.env.HOME), be(e.env), z2, ...Ee(e.fsInit)];
 }
-s(ge, "getFileSystemInitializationFuncs");
-function ye2(e) {
+o(Ne, "getFileSystemInitializationFuncs");
+function Ie(e) {
   if (typeof WasmOffsetConverter < "u") return;
-  let { binary: t, response: o } = F2(e + "pyodide.asm.wasm");
-  return function(r5, a) {
+  let { binary: t, response: n } = _(e + "pyodide.asm.wasm"), i = K();
+  return function(s, r5) {
     return async function() {
+      let { Jsv_GetError_import: a, JsvError_Check: c } = await i;
+      s.env.Jsv_GetError_import = a, s.env.JsvError_Check = c;
       try {
-        let n;
-        o ? n = await WebAssembly.instantiateStreaming(o, r5) : n = await WebAssembly.instantiate(await t, r5);
-        let { instance: i, module: c } = n;
-        a(i, c);
-      } catch (n) {
-        console.warn("wasm instantiation failed!"), console.warn(n);
+        let l2;
+        n ? l2 = await WebAssembly.instantiateStreaming(n, s) : l2 = await WebAssembly.instantiate(await t, s);
+        let { instance: d, module: u } = l2;
+        r5(d, u);
+      } catch (l2) {
+        console.warn("wasm instantiation failed!"), console.warn(l2);
       }
     }(), {};
   };
 }
-s(ye2, "getInstantiateWasmFunc");
-var C = "0.27.7";
-async function $e2(e = {}) {
-  var u, m;
-  await T();
-  let t = e.indexURL || await K();
-  t = x2(t), t.endsWith("/") || (t += "/"), e.indexURL = t;
-  let o = { fullStdLib: false, jsglobals: globalThis, stdin: globalThis.prompt ? globalThis.prompt : void 0, lockFileURL: t + "pyodide-lock.json", args: [], env: {}, packageCacheDir: t, packages: [], enableRunUntilComplete: true, checkAPIVersion: true, BUILD_ID: "e94377f5ce7dcf67e0417b69a0016733c2cfb6b4622ee8c490a6f17eb58e863b" }, r5 = Object.assign(o, e);
-  (u = r5.env).HOME ?? (u.HOME = "/home/pyodide"), (m = r5.env).PYTHONINSPECT ?? (m.PYTHONINSPECT = "1");
-  let a = G2(r5), n = a.API;
-  if (n.lockFilePromise = J(r5.lockFileURL), typeof _createPyodideModule != "function") {
-    let f2 = `${r5.indexURL}pyodide.asm.js`;
-    await I(f2);
-  }
-  let i;
-  if (e._loadSnapshot) {
-    let f2 = await e._loadSnapshot;
-    ArrayBuffer.isView(f2) ? i = f2 : i = new Uint8Array(f2), a.noInitialRun = true, a.INITIAL_MEMORY = i.length;
-  }
-  let c = await _createPyodideModule(a);
-  if (a.exited) throw a.exited.toThrow;
-  if (e.pyproxyToStringRepr && n.setPyProxyToStringMethod(true), n.version !== C && r5.checkAPIVersion) throw new Error(`Pyodide version does not match: '${C}' <==> '${n.version}'. If you updated the Pyodide version, make sure you also updated the 'indexURL' parameter passed to loadPyodide.`);
-  c.locateFile = (f2) => {
-    throw new Error("Didn't expect to load any more file_packager files!");
-  };
-  let l2;
-  i && (l2 = n.restoreSnapshot(i));
-  let d = n.finalizeBootstrap(l2, e._snapshotDeserializer);
-  return n.sys.path.insert(0, ""), d.version.includes("dev") || n.setCdnUrl(`https://cdn.jsdelivr.net/pyodide/v${d.version}/full/`), n._pyodide.set_excepthook(), await n.packageIndexReady, n.initializeStreams(r5.stdin, r5.stdout, r5.stderr), d;
+o(Ie, "getInstantiateWasmFunc");
+var Y2 = "314.0.7";
+function k2(e) {
+  return e === void 0 || e.endsWith("/") ? e : e + "/";
 }
-s($e2, "loadPyodide");
+o(k2, "withTrailingSlash");
+var U2 = Y2;
+async function Se(e = {}) {
+  var _a9, _b;
+  if (await C(), e.lockFileContents && e.lockFileURL) throw new Error("Can't pass both lockFileContents and lockFileURL");
+  let t = e.indexURL || await J();
+  if (t = k2(w(t)), e.packageBaseUrl = k2(e.packageBaseUrl), e.cdnUrl = k2(e.packageBaseUrl ?? `https://cdn.jsdelivr.net/pyodide/v${U2}/full/`), !e.lockFileContents) {
+    let s = e.lockFileURL ?? t + "pyodide-lock.json";
+    e.lockFileContents = H2(s), e.packageBaseUrl ?? (e.packageBaseUrl = V2(s));
+  }
+  e.indexURL = t, e.packageCacheDir && (e.packageCacheDir = k2(w(e.packageCacheDir)));
+  let n = { jsglobals: globalThis, stdin: globalThis.prompt ? () => globalThis.prompt() : void 0, args: [], env: {}, packages: [], packageCacheDir: e.packageBaseUrl, enableRunUntilComplete: true, checkAPIVersion: true, BUILD_ID: "990c3b51a9722d62434de2bbc9643732658d488c1b6d467f22c1b6beba80d497" }, i = Object.assign(n, e);
+  return (_a9 = i.env).HOME ?? (_a9.HOME = "/home/pyodide"), (_b = i.env).PYTHONINSPECT ?? (_b.PYTHONINSPECT = "1"), i;
+}
+o(Se, "initializeConfiguration");
+function we(e) {
+  let t = q(e), n = t.API;
+  return n.lockFilePromise = Promise.resolve(e.lockFileContents), t;
+}
+o(we, "createEmscriptenSettings");
+async function _e8(e) {
+  if (e.createPyodideModule) return e.createPyodideModule;
+  let t = `${e.indexURL}pyodide.asm.mjs`;
+  return (await O(t)).default;
+}
+o(_e8, "loadWasmScript");
+async function ke(e, t) {
+  if (!e._loadSnapshot) return;
+  let n = await e._loadSnapshot, i = ArrayBuffer.isView(n) ? n : new Uint8Array(n);
+  return t.noInitialRun = true, t.INITIAL_MEMORY = i.length, i;
+}
+o(ke, "prepareSnapshot");
+async function Re(e, t) {
+  let n = await e(t);
+  if (t.exitCode !== void 0) throw new n.ExitStatus(t.exitCode);
+  return n;
+}
+o(Re, "instantiatePyodideModule");
+function Fe(e, t) {
+  let n = e.API;
+  if (t.pyproxyToStringRepr && n.setPyProxyToStringMethod(true), t.convertNullToNone && n.setCompatNullToNone(true), t.toJsLiteralMap && n.setCompatToJsLiteralMap(true), n.version !== U2 && t.checkAPIVersion) throw new Error(`Pyodide version does not match: '${U2}' <==> '${n.version}'. If you updated the Pyodide version, make sure you also updated the 'indexURL' parameter passed to loadPyodide.`);
+  e.locateFile = (i) => {
+    throw i.endsWith(".so") ? new Error(`Failed to find dynamic library "${i}"`) : new Error(`Unexpected call to locateFile("${i}")`);
+  };
+}
+o(Fe, "configureAPI");
+function Ae2(e, t, n) {
+  let i = e.API, s;
+  return t && (s = i.restoreSnapshot(t)), i.finalizeBootstrap(s, n._snapshotDeserializer);
+}
+o(Ae2, "bootstrapPyodide");
+async function Oe(e, t) {
+  let n = e._api;
+  return n.sys.path.insert(0, ""), n._pyodide.set_excepthook(), await n.packageIndexReady, n.initializeStreams(t.stdin, t.stdout, t.stderr), e;
+}
+o(Oe, "finalizeSetup");
+async function dt(e = {}) {
+  let t = await Se(e), n = we(t), i = await _e8(t), s = await ke(t, n), r5 = await Re(i, n);
+  Fe(r5, t);
+  let a = Ae2(r5, s, t);
+  return await Oe(a, t);
+}
+o(dt, "loadPyodide");
 
 // src/pyodide-proxy.ts
+async function loadPyodideFrom({
+  loaderURL,
+  ...config
+}) {
+  if (!loaderURL) return await dt(config);
+  const loader = await import(loaderURL);
+  return await loader.loadPyodide(config);
+}
 async function setupPythonEnv(pyodide2, callJS2) {
   const repr = pyodide2.globals.get("repr");
   pyodide2.globals.set("js_pyodide", pyodide2);
@@ -2486,20 +2640,21 @@ function processReturnValue(value, returnResult = "none", pyodide2, repr) {
       return repr(value);
     },
     get to_html() {
-      let toHtml;
+      let toHtml = null;
       try {
         toHtml = pyodide2.globals.get("_to_html");
       } catch (e) {
         console.error("Couldn't find _to_html function: ", e);
-        toHtml = (x3) => ({
-          type: "text",
-          value: "Couldn't finding _to_html function."
-        });
       }
-      const val = toHtml(value).toJs({
+      if (toHtml === null) {
+        return {
+          type: "text",
+          value: "Couldn't find _to_html function."
+        };
+      }
+      return toHtml(value).toJs({
         dict_converter: Object.fromEntries
       });
-      return val;
     },
     get none() {
       return void 0;
@@ -2511,11 +2666,31 @@ function processReturnValue(value, returnResult = "none", pyodide2, repr) {
 // src/pyodide-worker.ts
 var pyodideStatus = "none";
 var pyodide;
-self.stdout_callback = function(s2) {
-  self.postMessage({ type: "nonreply", subtype: "output", stdout: s2 });
+self.stdout_callback = function(s) {
+  self.postMessage({ type: "nonreply", subtype: "output", stdout: s });
 };
-self.stderr_callback = function(s2) {
-  self.postMessage({ type: "nonreply", subtype: "output", stderr: s2 });
+self.stderr_callback = function(s) {
+  self.postMessage({ type: "nonreply", subtype: "output", stderr: s });
+};
+var countingSwitch = createCountingSwitch();
+self.fetch = countPackageDownloads(
+  self.fetch.bind(self),
+  (counts) => {
+    self.postMessage({ type: "nonreply", subtype: "packageDownloads", counts });
+  },
+  countingSwitch.isCounting
+);
+self.shinyliveAppStage = (stage, runId) => {
+  countingSwitch.onStage(stage, runId ?? null);
+  self.postMessage({
+    type: "nonreply",
+    subtype: "appStage",
+    stage,
+    runId: runId ?? null
+  });
+};
+self.shinyliveAppStartEnded = (runId) => {
+  countingSwitch.onStartEnded(runId ?? null);
 };
 async function callJS(fnName, args) {
   self.postMessage({
@@ -2542,13 +2717,18 @@ self.onmessage = async function(e) {
     if (msg.type === "init") {
       if (pyodideStatus === "none") {
         pyodideStatus = "loading";
-        pyodide = await $e2({
-          ...msg.config,
-          stdout: self.stdout_callback,
-          stderr: self.stderr_callback
-        });
-        pyUtils = await setupPythonEnv(pyodide, callJS);
-        pyodideStatus = "loaded";
+        try {
+          pyodide = await loadPyodideFrom({
+            ...msg.config,
+            stdout: self.stdout_callback,
+            stderr: self.stderr_callback
+          });
+          pyUtils = await setupPythonEnv(pyodide, callJS);
+          pyodideStatus = "loaded";
+        } catch (e2) {
+          pyodideStatus = "none";
+          throw e2;
+        }
       }
       messagePort.postMessage({ type: "reply", subtype: "done" });
     } else if (msg.type === "loadPackagesFromImports") {
@@ -2624,7 +2804,7 @@ self.onmessage = async function(e) {
       });
     }
   } catch (e2) {
-    if (e2 instanceof pyodide.ffi.PythonError) {
+    if (typeof pyodide !== "undefined" && typeof pyUtils !== "undefined" && e2 instanceof pyodide.ffi.PythonError) {
       e2.message = pyUtils.shortFormatLastTraceback();
     }
     messagePort.postMessage({

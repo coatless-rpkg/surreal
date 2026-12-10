@@ -1,4 +1,4 @@
-/* Shinylive 0.10.12
+/* Shinylive 0.11.0
 // Copyright 2026 Posit, PBC */
 /* src/Components/App.css */
 @font-face {
@@ -192,7 +192,7 @@ button:disabled {
 .HeaderBar {
   height: 30px;
   padding: 3px 8px;
-  background-color: #007BC2;
+  background-color: #007bc2;
   font-family: var(--font-face);
   font-size: 1.1rem;
   color: var(--colors-white);
@@ -213,7 +213,9 @@ button:disabled {
   margin-top: 1px;
 }
 .HeaderBar > div {
+  display: flex;
   flex-direction: row;
+  align-items: center;
   margin-right: 1rem;
 }
 .HeaderBar button.code-run-button {
@@ -234,6 +236,27 @@ button:disabled {
 .HeaderBar .code-run-button:hover {
   color: var(--colors-white);
   fill: var(--colors-white);
+}
+.HeaderBar .shiny-version-picker {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.8rem;
+  font-size: 0.9rem;
+}
+.HeaderBar .shiny-version-select {
+  font-size: 0.9rem;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background-color: rgba(0, 0, 0, 0.2);
+  color: var(--colors-white);
+}
+.HeaderBar .shiny-version-select[aria-disabled=true] {
+  cursor: progress;
+  opacity: 0.7;
+}
+.HeaderBar .shiny-version-select option {
+  color: #000;
 }
 
 /* src/Components/Icons.css */
@@ -656,11 +679,107 @@ div#size-detection-cell {
   }
 }
 
+/* src/Components/LoadingStatus.css */
+.loading-status {
+  container: loading-status / inline-size;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
+  background-color: inherit;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.loading-status .loading-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+  margin: auto;
+}
+.loading-status .loading-below {
+  position: absolute;
+  top: 100%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  animation: loading-animation-fade-in 0.5s;
+}
+.loading-status .loading-progress {
+  width: 72px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: #eeeeee;
+  overflow: hidden;
+}
+.loading-status .loading-progress-fill {
+  height: 100%;
+  background-color: #bbbbbb;
+  transition: width 0.3s ease-out;
+}
+.loading-status .loading-stage {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 0.3em;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.7rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #9a9a9a;
+}
+.loading-status .loading-stage-lead {
+  text-align: right;
+}
+.loading-status .loading-stage-rest {
+  text-align: left;
+}
+.loading-status .loading-stage-only {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.loading-status .loading-stage-announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.loading-status .loading-stage-plain {
+  display: block;
+  text-align: center;
+}
+@container loading-status (max-width: 380px) {
+  .loading-status .loading-stage {
+    display: block;
+    text-align: center;
+  }
+}
+
 /* src/Components/Viewer.css */
 .shinylive-viewer {
   height: 100%;
   width: 100%;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 .app-frame {
   border-radius: var(--panel-roundness);
@@ -669,7 +788,8 @@ div#size-detection-cell {
 .shinylive-viewer iframe {
   background-color: white;
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   display: block;
 }
 .shinylive-viewer .loading-wrapper {
@@ -685,10 +805,15 @@ div#size-detection-cell {
   align-items: center;
 }
 .shinylive-viewer .loading-wrapper.loading-wrapper-error {
-  justify-content: left;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 .shinylive-viewer .loading-wrapper .error-alert {
   text-align: center;
+  --error-column: 34rem;
+  width: var(--error-column);
+  max-width: 100%;
+  margin: auto;
   font-size: 1.4rem;
   font-family: var(--font-face);
   -webkit-animation: loading-animation-fade-in 0.5s;
@@ -700,10 +825,44 @@ div#size-detection-cell {
   width: 85px;
   margin-bottom: 0.5rem;
 }
+.shinylive-viewer .loading-wrapper .error-alert .error-recovery {
+  margin: 0.9rem 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--panel-roundness, 5px);
+  background-color: #fadfdf;
+  color: #5e3737;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: left;
+}
+.shinylive-viewer .loading-wrapper .error-alert .error-recovery p {
+  margin: 0;
+}
+.shinylive-viewer .loading-wrapper .error-alert .error-recovery p + p {
+  margin-top: 0.45rem;
+}
+.shinylive-viewer .loading-wrapper .error-alert .error-recovery-lead {
+  color: #912828;
+  font-weight: 600;
+}
+.shinylive-viewer .loading-wrapper .error-alert .error-recovery kbd {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--button-roundness, 5px);
+  background-color: var(--colors-white, white);
+  color: #912828;
+  font-family: var(--font-mono-face, monospace);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
 .shinylive-viewer .loading-wrapper .error-alert .error-log {
   font-size: 0.7rem;
   text-align: left;
   padding: 0.3rem;
+}
+.shinylive-viewer .loading-wrapper .error-alert .error-log pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 @keyframes loading-animation-fade-in {
   0% {
@@ -712,6 +871,19 @@ div#size-detection-cell {
   100% {
     opacity: 1;
   }
+}
+.shinylive-viewer .shinylive-version-notice {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  background-color: #fff3cd;
+  color: #664d03;
+  border-bottom: 1px solid #ffe69c;
+  position: relative;
+  z-index: 1;
+}
+.shinylive-viewer .shinylive-version-notice:empty {
+  padding: 0;
+  border-bottom: none;
 }
 
 /* node_modules/balloon-css/balloon.min.css */

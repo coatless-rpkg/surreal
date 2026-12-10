@@ -1,4 +1,4 @@
-// Shinylive 0.10.12
+// Shinylive 0.11.0
 // Copyright 2026 Posit, PBC
 import {
   Icon,
@@ -13,7 +13,7 @@ import {
   require_jsx_runtime,
   require_react,
   stringToUint8Array
-} from "./chunk-JPKZOFRI.js";
+} from "./chunk-C44PIFTO.js";
 import {
   __commonJS,
   __esm,
@@ -23,7 +23,7 @@ import {
   __publicField,
   __toCommonJS,
   __toESM
-} from "./chunk-UV7YCL3S.js";
+} from "./chunk-DLFDMNPU.js";
 
 // node_modules/events/events.js
 var require_events = __commonJS({
@@ -40287,11 +40287,6 @@ var removeFullyQualifiedName = (fn) => {
   const name2 = parts[parts.length - 1];
   return name2 + remainder;
 };
-var nameFromSignature = (fn) => {
-  const bracket2 = fn.indexOf("(");
-  const before = fn.substring(0, bracket2);
-  return before;
-};
 
 // src/Components/codeMirror/language-server/signatureHelp.ts
 var setSignatureHelpEffect = StateEffect.define(
@@ -40422,7 +40417,6 @@ var formatSignatureHelp = (help) => {
 };
 var formatHighlightedParameter = (label, from, to, signatureDoc, activeParameterDoc) => {
   let before = label.substring(0, from);
-  const id2 = nameFromSignature(before);
   const parameter = label.substring(from, to);
   const after = label.substring(to);
   before = removeFullyQualifiedName(before);
@@ -40526,6 +40520,7 @@ function useTabbedCodeMirror({
       fileContentsToEditorFiles(currentFilesFromApp, inferEditorExtensions)
     );
     setActiveFileIdx(0);
+    setFocusOnEditor(false);
     setNewFileCounter(1);
     (async () => {
       for (const file of files) {
@@ -40539,15 +40534,7 @@ function useTabbedCodeMirror({
         }
       }
     })();
-  }, [
-    // Note that the linter thinks we need to depend on `files`, but we don't --
-    // if we did, this would result in an infinite loop. We only want to remove
-    // `files` if `currentFilesFromApp` changes.
-    lspClient,
-    lspPathPrefix,
-    currentFilesFromApp,
-    inferEditorExtensions
-  ]);
+  }, [lspClient, lspPathPrefix, currentFilesFromApp, inferEditorExtensions]);
   function closeFile(e2, index) {
     e2.stopPropagation();
     const updatedFiles = [...files];
@@ -40820,7 +40807,7 @@ function Editor({
     (async () => {
       await viewerMethods.stopApp();
       await viewerMethods.runApp(fileContents);
-    })();
+    })().catch((e2) => console.error(e2));
   }, [
     viewerMethods,
     syncActiveFileState,
@@ -40853,7 +40840,7 @@ function Editor({
       if (isShinyCode) {
         await viewerMethods.runApp(currentFilesFromApp);
       }
-    })();
+    })().catch((e2) => console.error(e2));
   }, [
     runOnLoad,
     currentFilesFromApp,
@@ -41006,7 +40993,7 @@ function Editor({
       editorUrlPrefix(appEngine) + "#code=" + fileContentsToUrlString(fileContents),
       "_blank"
     );
-  }, [files, syncActiveFileState]);
+  }, [appEngine, files, syncActiveFileState]);
   const [shareModalVisible, setShareModalVisible] = React4.useState(false);
   const showShareModal = React4.useCallback(() => {
     syncActiveFileState();
