@@ -1,4 +1,4 @@
-/* Shinylive 0.11.0
+/* Shinylive 0.11.1
 // Copyright 2026 Posit, PBC */
 /* src/Components/App.css */
 @font-face {
@@ -57,7 +57,8 @@
   --pad: 0;
   min-width: unset;
 }
-.shinylive-container > div {
+.shinylive-container > div,
+.shinylive-container > nav {
   border-radius: var(--panel-roundness);
   background-color: var(--colors-bg);
 }
@@ -681,7 +682,6 @@ div#size-detection-cell {
 
 /* src/Components/LoadingStatus.css */
 .loading-status {
-  container: loading-status / inline-size;
   position: absolute;
   inset: 0;
   display: flex;
@@ -731,28 +731,19 @@ div#size-detection-cell {
   background-color: #bbbbbb;
   transition: width 0.3s ease-out;
 }
-.loading-status .loading-stage {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 0.3em;
+.loading-status .loading-stage,
+.loading-status .loading-count {
   margin: 0;
-  font-variant-numeric: tabular-nums;
+  text-align: center;
   font-size: 0.7rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1.4;
   color: #9a9a9a;
 }
-.loading-status .loading-stage-lead {
-  text-align: right;
-}
-.loading-status .loading-stage-rest {
-  text-align: left;
-}
-.loading-status .loading-stage-only {
-  grid-column: 1 / -1;
-  text-align: center;
+.loading-status .loading-count {
+  margin-top: -0.6rem;
+  font-variant-numeric: tabular-nums;
 }
 .loading-status .loading-stage-announce {
   position: absolute;
@@ -761,16 +752,6 @@ div#size-detection-cell {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.loading-status .loading-stage-plain {
-  display: block;
-  text-align: center;
-}
-@container loading-status (max-width: 380px) {
-  .loading-status .loading-stage {
-    display: block;
-    text-align: center;
-  }
 }
 
 /* src/Components/Viewer.css */
@@ -1146,7 +1127,10 @@ button[aria-label][data-balloon-pos] {
   align-items: flex-end;
   border-bottom: 1px solid var(--border-color);
 }
-.editor-files > button {
+.editor-files > .editor-tab {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
   font-size: 14px;
   font-family: var(--font-face);
   height: 26px;
@@ -1163,17 +1147,25 @@ button[aria-label][data-balloon-pos] {
 .editor-files button svg {
   vertical-align: unset;
 }
+.editor-files > .editor-tab > button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  margin: 0;
+  height: 100%;
+}
 .editor-filename {
   padding: 0 4px;
 }
-.editor-files > button.selected {
+.editor-files > .editor-tab.selected {
   color: black;
   background-color: var(--colors-bg);
   border-color: var(--border-color);
   position: relative;
   cursor: text;
 }
-.editor-files > button.selected::after {
+.editor-files > .editor-tab.selected::after {
   content: "";
   width: 100%;
   height: 4px;
@@ -1183,7 +1175,10 @@ button[aria-label][data-balloon-pos] {
   left: 0;
   border-bottom-color: var(--colors-bg);
 }
-.editor-files > button.selected > input {
+.editor-files > .editor-tab.selected > .editor-filename {
+  cursor: text;
+}
+.editor-files > .editor-tab.selected > input {
   width: 100%;
   font-size: 14px;
   font-family: var(--font-face);
@@ -1196,16 +1191,17 @@ button[aria-label][data-balloon-pos] {
   color: var(--colors-blue);
   background-color: transparent;
 }
-.editor-files > button.selected > input.invalid-filename {
+.editor-files > .editor-tab.selected > input.invalid-filename {
   color: var(--colors-red);
 }
-.editor-files > button > .editor-closebutton {
+.editor-files > .editor-tab > .editor-closebutton {
   width: 1.2rem;
+  padding: 0;
   display: inline-block;
   color: var(--button-gray-color);
   font-weight: bold;
 }
-.editor-files > button.selected > .editor-closebutton + input {
+.editor-files > .editor-tab.selected > .editor-closebutton + input {
   width: calc(100% - 21px);
 }
 .editor-files > .editor-addtab {
@@ -1341,6 +1337,7 @@ button[aria-label][data-balloon-pos] {
   padding-bottom: 10px;
 }
 .ShareModal .ShareModal--item .ShareModal--checkbox {
+  display: flex;
   margin-left: 1em;
   font-size: 0.9em;
 }

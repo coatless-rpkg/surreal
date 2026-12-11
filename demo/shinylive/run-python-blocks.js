@@ -1,4 +1,4 @@
-// Shinylive 0.11.0
+// Shinylive 0.11.1
 // Copyright 2026 Posit, PBC
 
 // node_modules/js-yaml/dist/js-yaml.mjs

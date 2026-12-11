@@ -1,4 +1,4 @@
-// Shinylive 0.11.0
+// Shinylive 0.11.1
 // Copyright 2026 Posit, PBC
 import {
   Icon,
@@ -13,7 +13,7 @@ import {
   require_jsx_runtime,
   require_react,
   stringToUint8Array
-} from "./chunk-C44PIFTO.js";
+} from "./chunk-QCTNCRNG.js";
 import {
   __commonJS,
   __esm,
@@ -23,7 +23,7 @@ import {
   __publicField,
   __toCommonJS,
   __toESM
-} from "./chunk-DLFDMNPU.js";
+} from "./chunk-N3473ZOC.js";
 
 // node_modules/events/events.js
 var require_events = __commonJS({
@@ -20891,6 +20891,7 @@ function useOnEscOrClickOutside(ref, handler) {
 
 // src/Components/ShareModal.tsx
 var import_jsx_runtime = __toESM(require_jsx_runtime());
+var hideHeaderHint = "Don't show the Shiny header with Edit button";
 function ShareModal({
   fileContents = [],
   setShareModalVisible,
@@ -20906,97 +20907,136 @@ function ShareModal({
   const [editorButtonText, setEditorButtonText] = React2.useState("Copy URL");
   const [appButtonText, setAppButtonText] = React2.useState("Copy URL");
   useOnEscOrClickOutside(showModalRef, () => setShareModalVisible(false));
+  const id2 = React2.useId();
+  const editorLabelId = `${id2}-editor-label`;
+  const appLabelId = `${id2}-app-label`;
+  React2.useEffect(() => {
+    const previous = document.activeElement;
+    editorUrlInputRef.current?.focus();
+    return () => previous?.focus();
+  }, []);
+  const keepTabInside = (e2) => {
+    if (e2.key !== "Tab") return;
+    const controls = e2.currentTarget.querySelectorAll("input, button");
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (e2.shiftKey && document.activeElement === first) {
+      e2.preventDefault();
+      last.focus();
+    } else if (!e2.shiftKey && document.activeElement === last) {
+      e2.preventDefault();
+      first.focus();
+    }
+  };
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "ShareModal-overlay" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal", ref: showModalRef, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--item", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-          "Editor URL (",
-          editorUrl.length,
-          " bytes)"
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "ShareModal--url", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-            "input",
-            {
-              value: editorUrl,
-              ref: editorUrlInputRef,
-              className: "ShareModal--urlinput",
-              onFocus: (e2) => e2.target.select(),
-              readOnly: true
-            }
-          ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-            "button",
-            {
-              style: { whiteSpace: "nowrap", width: "8em" },
-              onClick: () => {
-                if (!editorUrlInputRef.current) return;
-                editorUrlInputRef.current.select();
-                navigator.clipboard.writeText(editorUrlInputRef.current.value);
-                setEditorButtonText("\u2713");
-                setTimeout(() => setEditorButtonText("Copy URL"), 800);
-              },
-              children: editorButtonText
-            }
-          )
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--item", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-            "Application URL (",
-            appUrl.length,
-            " bytes)"
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+      "div",
+      {
+        className: "ShareModal",
+        ref: showModalRef,
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": "Share",
+        onKeyDown: keepTabInside,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--item", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { id: editorLabelId, htmlFor: `${id2}-editor-url`, children: [
+              "Editor URL (",
+              editorUrl.length,
+              " bytes)"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "ShareModal--url", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+                "input",
+                {
+                  id: `${id2}-editor-url`,
+                  value: editorUrl,
+                  ref: editorUrlInputRef,
+                  className: "ShareModal--urlinput",
+                  onFocus: (e2) => e2.target.select(),
+                  readOnly: true
+                }
+              ) }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+                "button",
+                {
+                  style: { whiteSpace: "nowrap", width: "8em" },
+                  "aria-live": "polite",
+                  "aria-describedby": editorLabelId,
+                  onClick: () => {
+                    if (!editorUrlInputRef.current) return;
+                    editorUrlInputRef.current.select();
+                    navigator.clipboard.writeText(editorUrlInputRef.current.value);
+                    setEditorButtonText("Copied \u2713");
+                    setTimeout(() => setEditorButtonText("Copy URL"), 800);
+                  },
+                  children: editorButtonText
+                }
+              )
+            ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-            "label",
-            {
-              className: "ShareModal--checkbox",
-              "aria-label": "Don't show the Shiny header with Edit button",
-              "data-balloon-pos": "up",
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-                  "input",
-                  {
-                    type: "checkbox",
-                    checked: hideHeaderChecked,
-                    onChange: () => setHideHeaderChecked(!hideHeaderChecked)
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hide header" })
-              ]
-            }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "ShareModal--url", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-            "input",
-            {
-              value: appUrl,
-              ref: appUrlInputRef,
-              className: "ShareModal--urlinput",
-              onFocus: (e2) => e2.target.select(),
-              readOnly: true
-            }
-          ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-            "button",
-            {
-              style: { whiteSpace: "nowrap", width: "8em" },
-              onClick: () => {
-                if (!appUrlInputRef.current) return;
-                appUrlInputRef.current.select();
-                navigator.clipboard.writeText(appUrlInputRef.current.value);
-                setAppButtonText("\u2713");
-                setTimeout(() => setAppButtonText("Copy URL"), 800);
-              },
-              children: appButtonText
-            }
-          )
-        ] })
-      ] })
-    ] })
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--item", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { id: appLabelId, htmlFor: `${id2}-app-url`, children: [
+                "Application URL (",
+                appUrl.length,
+                " bytes)"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+                "span",
+                {
+                  className: "ShareModal--checkbox",
+                  "aria-label": hideHeaderHint,
+                  "data-balloon-pos": "up",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+                      "input",
+                      {
+                        type: "checkbox",
+                        "aria-description": hideHeaderHint,
+                        checked: hideHeaderChecked,
+                        onChange: () => setHideHeaderChecked(!hideHeaderChecked)
+                      }
+                    ),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hide header" })
+                  ] })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ShareModal--row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "ShareModal--url", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+                "input",
+                {
+                  id: `${id2}-app-url`,
+                  value: appUrl,
+                  ref: appUrlInputRef,
+                  className: "ShareModal--urlinput",
+                  onFocus: (e2) => e2.target.select(),
+                  readOnly: true
+                }
+              ) }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+                "button",
+                {
+                  style: { whiteSpace: "nowrap", width: "8em" },
+                  "aria-live": "polite",
+                  "aria-describedby": appLabelId,
+                  onClick: () => {
+                    if (!appUrlInputRef.current) return;
+                    appUrlInputRef.current.select();
+                    navigator.clipboard.writeText(appUrlInputRef.current.value);
+                    setAppButtonText("Copied \u2713");
+                    setTimeout(() => setAppButtonText("Copy URL"), 800);
+                  },
+                  children: appButtonText
+                }
+              )
+            ] })
+          ] })
+        ]
+      }
+    )
   ] });
 }
 
@@ -21029,20 +21069,28 @@ function FileTabs({
         )
       );
       return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-        "button",
+        "span",
         {
-          className: isActiveFile ? "selected" : void 0,
-          onClick: () => {
-            selectFile(f3.name);
-            setFocusOnEditor(true);
-          },
+          className: "editor-tab" + (isActiveFile ? " selected" : ""),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "editor-filename", children: editingCurrentFilename ? editingFilename : f3.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "button",
+              {
+                className: "editor-filename",
+                "aria-current": isActiveFile ? "true" : void 0,
+                "aria-description": isActiveFile ? "Click to rename" : void 0,
+                onClick: () => {
+                  selectFile(f3.name);
+                  if (!isActiveFile) setFocusOnEditor(true);
+                },
+                children: editingCurrentFilename ? editingFilename : f3.name
+              }
+            ),
             moreThanOneFile ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "span",
+              "button",
               {
                 className: "editor-closebutton",
-                "aria-label": "Close file",
+                "aria-label": "Close " + f3.name,
                 onClick: (e2) => {
                   if (!confirm("Close " + f3.name + "?")) {
                     e2.stopPropagation();
@@ -21072,11 +21120,9 @@ function FileTabs({
                 onKeyDown: (e2) => {
                   if (e2.key === "Escape") {
                     enterNameEditMode(null);
-                  } else if (e2.key == " ") {
-                    e2.preventDefault();
                   }
                 },
-                onBlur: (e2) => {
+                onBlur: () => {
                   if (editingFilename) {
                     if (validFileName) {
                       renameFile(activeFile.name, editingFilename);
@@ -36772,6 +36818,9 @@ function getExtensions({
   lineNumbers: lineNumbers2 = true
 } = {}) {
   const extensions = [
+    // The editable area has no visible label, so screen readers would announce
+    // it only as "text area".
+    EditorView.contentAttributes.of({ "aria-label": "Code editor" }),
     // lineNumbers(),
     highlightActiveLineGutter(),
     highlightSpecialChars(),
