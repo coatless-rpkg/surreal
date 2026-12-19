@@ -1,4 +1,4 @@
-// Shinylive 0.11.1
+// Shinylive 0.11.2
 // Copyright 2026 Posit, PBC
 import {
   FCJSONtoFC,
@@ -17,7 +17,7 @@ import {
   sleep,
   stringToUint8Array,
   uint8ArrayToString
-} from "./chunk-QCTNCRNG.js";
+} from "./chunk-HV5HGGTM.js";
 import {
   __commonJS,
   __privateAdd,
@@ -26,7 +26,7 @@ import {
   __privateSet,
   __require,
   __toESM
-} from "./chunk-N3473ZOC.js";
+} from "./chunk-B4LDOJAW.js";
 
 // node_modules/scheduler/cjs/scheduler.development.js
 var require_scheduler_development = __commonJS({
@@ -32143,7 +32143,7 @@ var B;
 var L2;
 async function C() {
   if (!f2.IN_NODE || ($2 = (await import("node:url")).default, B = await import("node:fs"), L2 = await import("node:fs/promises"), se2 = (await import("node:vm")).default, x2 = await import("node:path"), T2 = x2.sep, typeof R < "u")) return;
-  let e = B, t = await import("node:crypto"), n = await import("./browser-Z5MN44RN.js"), i = await import("node:child_process"), s = { fs: e, crypto: t, ws: n, child_process: i };
+  let e = B, t = await import("node:crypto"), n = await import("./browser-H6YTJN6W.js"), i = await import("node:child_process"), s = { fs: e, crypto: t, ws: n, child_process: i };
   globalThis.require = function(r5) {
     return s[r5];
   };
@@ -32857,14 +32857,20 @@ function processReturnValue(value, returnResult = "none", pyodide, repr) {
 // shiny_versions.json
 var shiny_versions_default = {
   python: {
+    "1.11": "1.11.0",
     "1.10": "1.10.1",
     "1.9": "1.9.0",
     "1.8": "1.8.0",
-    "1.7": "1.7.0",
-    "1.6": "1.6.4"
+    "1.7": "1.7.0"
   },
   bundled_python: "3.14",
   python_releases: {
+    "1.10": {
+      release: "v0.11.1",
+      shiny: "1.10.1",
+      pyodide: "314.0.7",
+      python: "3.14"
+    },
     "1.9": {
       release: "v0.11.0",
       shiny: "1.9.0",
@@ -32882,28 +32888,12 @@ var shiny_versions_default = {
       shiny: "1.7.0",
       pyodide: "0.27.7",
       python: "3.12"
-    },
-    "1.6": {
-      release: "v0.10.13",
-      shiny: "1.6.4",
-      pyodide: "0.27.7",
-      python: "3.12"
     }
-  },
-  r: {
-    "1.14": "1.14.0",
-    "1.13": "1.13.0",
-    "1.12": "1.12.1",
-    "1.11": "1.11.1",
-    "1.10": "1.10.0"
   }
 };
 
 // src/shiny-version.ts
-var PIN_FILE = {
-  python: "requirements.txt",
-  r: "DESCRIPTION"
-};
+var PIN_FILE = "requirements.txt";
 function normalizeName(name) {
   return name.toLowerCase().replace(/[-_.]+/g, "-");
 }
@@ -32938,55 +32928,26 @@ function parseRequirementsLine(rawLine) {
   if (clauses === null) return { kind: "unparseable", line: specLine };
   return { kind: "clauses", line: specLine, extras, clauses };
 }
-function dcfField(content, field) {
-  const lines = content.split(/\r?\n/);
-  const start = lines.findIndex((l2) => l2.startsWith(field + ":"));
-  if (start === -1) return null;
-  const parts2 = [lines[start].slice(field.length + 1)];
-  for (let i = start + 1; i < lines.length && /^[ \t]/.test(lines[i]); i++) {
-    parts2.push(lines[i]);
-  }
-  return parts2.join(" ");
-}
-var R_ENTRY = /^([A-Za-z][A-Za-z0-9.]*)\s*(?:\((.*)\))?$/;
-function parseDescriptionEntry(entry) {
-  const text = entry.trim();
-  if (text === "") return null;
-  const m2 = R_ENTRY.exec(text);
-  if (!m2) return null;
-  if (m2[1] !== "shiny") return null;
-  const clauses = parseClauses(m2[2] ?? "");
-  if (clauses === null) return { kind: "unparseable", line: text };
-  return { kind: "clauses", line: text, extras: "", clauses };
-}
-function pinFileText(files, engine) {
-  const file = files.find((f3) => f3.name === PIN_FILE[engine]);
+function pinFileText(files) {
+  const file = files.find((f3) => f3.name === PIN_FILE);
   if (!file || typeof file.content !== "string") return null;
   return file.content;
 }
-function findShinySpec(files, engine) {
-  const text = pinFileText(files, engine);
+function findShinySpec(files) {
+  const text = pinFileText(files);
   if (text === null) return { kind: "none" };
-  if (engine === "python") {
-    for (const line of text.split("\n")) {
-      const spec = parseRequirementsLine(line);
-      if (spec) return spec;
-    }
-    return { kind: "none" };
-  }
-  for (const field of ["Imports", "Depends"]) {
-    const value = dcfField(text, field);
-    if (value === null) continue;
-    for (const entry of value.split(",")) {
-      const spec = parseDescriptionEntry(entry);
-      if (spec) return spec;
-    }
+  for (const line of text.split("\n")) {
+    const spec = parseRequirementsLine(line);
+    if (spec) return spec;
   }
   return { kind: "none" };
 }
 var shinyVersionsFile = shiny_versions_default;
-function bundledShinyVersions(engine) {
-  return shinyVersionsFile[engine];
+function rShinyDisplayVersion(version) {
+  return version.replace(/\.8000$/, "");
+}
+function bundledShinyVersions() {
+  return shinyVersionsFile.python;
 }
 function pythonRelease(minor) {
   return shinyVersionsFile.python_releases[minor] ?? null;
@@ -33055,7 +33016,7 @@ function satisfies(b3, clause) {
 function isFullVersion(version) {
   return /^\d+\.\d+\.\d+(\.\d+)?$/.test(version);
 }
-function resolveShinyVersion(files, engine, available) {
+function resolveShinyVersion(files, available) {
   const bundled = sortedNewestFirst(available);
   const newest = bundled[0];
   const oldest = bundled[bundled.length - 1];
@@ -33066,7 +33027,7 @@ function resolveShinyVersion(files, engine, available) {
     requested: requested2,
     note
   });
-  const spec = findShinySpec(files, engine);
+  const spec = findShinySpec(files);
   if (spec.kind === "none") return clean(newest, null, null);
   if (spec.kind === "unparseable") {
     return clean(
@@ -33396,8 +33357,8 @@ async def _install_requirements_from_dir(dir: str, run_id = None) -> None:
             pkg_reqs = dist.requires or []
 
             for extra in valid_extras:
-                # Convert requires records  : 'libsass>=0.23.0; extra == "theme"'
-                # into just the package name: 'libsass'
+                # Find the requires records of this extra, such as
+                # 'libsass>=0.23.0; extra == "theme"'
                 extra_reqs = [
                     r for r in pkg_reqs
                     if extra in {
@@ -33407,10 +33368,14 @@ async def _install_requirements_from_dir(dir: str, run_id = None) -> None:
                 ]
 
                 for extra_req in extra_reqs:
-                    extra_req_name = re.sub(r"([a-zA-Z0-9._,-]+)(.*)", r"\\1", extra_req).strip()
+                    # Drop the marker but keep the version limits, so a cap the
+                    # package sets on an extra's requirement still applies:
+                    # 'k3d<3.3; extra == "k3d"' -> 'k3d<3.3'
+                    extra_req_spec = str(extra_req).split(";", 1)[0].strip()
+                    extra_req_name = re.sub(r"([a-zA-Z0-9._,-]+)(.*)", r"\\1", extra_req_spec).strip()
                     if extra_req_name not in micropip.list():
-                        print(f"\\nInstalling {extra_req_name} for {pkg_name}[{extra}]...", end=" ", flush = True)
-                        await micropip.install(extra_req_name)
+                        print(f"\\nInstalling {extra_req_spec} for {pkg_name}[{extra}]...", end=" ", flush = True)
+                        await micropip.install(extra_req_spec)
                         print("done.", flush = True)
 
 
@@ -33713,14 +33678,9 @@ async function loadWebRProxy(config, stdoutCallback = console.log, stderrCallbac
 }
 
 // src/hooks/useWebR.tsx
-var R_VERSIONS_AVAILABLE = Boolean(false);
-function webrImageUrl(baseUrl, shinyMinor) {
-  return `${baseUrl}shiny-${shinyMinor}/library.data.gz`;
-}
 async function initWebR({
   stdout,
-  stderr,
-  shinyMinor
+  stderr
 }) {
   if (!stdout) stdout = (x3) => console.log("webR echo:" + x3);
   if (!stderr) stderr = (x3) => console.error("webR error:" + x3);
@@ -33740,14 +33700,8 @@ async function initWebR({
   try {
     status.set("engine-start");
     await webRProxy.webR.objs.globalEnv.bind(".base_url", baseUrl);
-    const defaultImage = `${baseUrl}library.data.gz`;
-    let imageUrl = defaultImage;
-    if (R_VERSIONS_AVAILABLE && shinyMinor !== newestBundled(bundledShinyVersions("r")).minor) {
-      const versioned = webrImageUrl(baseUrl, shinyMinor);
-      if (await assetExists(versioned)) imageUrl = versioned;
-    }
     await webRProxy.runRAsync(
-      `webr::mount("/shinylive/library", "${imageUrl}")`
+      `webr::mount("/shinylive/library", "${baseUrl}library.data.gz")`
     );
     await webRProxy.runRAsync(load_r_pre);
     shinyVersion = await webRProxy.webR.evalRString(
@@ -34124,64 +34078,25 @@ function pinRequirements(text, exact) {
   lines[idx] = pinRequirementsLine(lines[idx], exact);
   return lines.join(eol) + (trailing ? eol : "");
 }
-function pinDescription(text, exact) {
-  const { lines, eol, trailing } = splitLines(text);
-  const pinned = `shiny (== ${exact})`;
-  for (const field of ["Imports", "Depends"]) {
-    const start2 = lines.findIndex((l2) => l2.startsWith(field + ":"));
-    if (start2 === -1) continue;
-    let end2 = start2 + 1;
-    while (end2 < lines.length && /^[ \t]/.test(lines[end2])) end2++;
-    for (let i = start2; i < end2; i++) {
-      const prefix = i === start2 ? field + ":" : "";
-      const value = lines[i].slice(prefix.length);
-      const entries = value.split(",");
-      const hit = entries.findIndex((e) => parseDescriptionEntry(e) !== null);
-      if (hit === -1) continue;
-      const lead = /^\s*/.exec(entries[hit])[0];
-      entries[hit] = lead + pinned;
-      lines[i] = prefix + entries.join(",");
-      return lines.join(eol) + (trailing ? eol : "");
-    }
-  }
-  const start = lines.findIndex((l2) => l2.startsWith("Imports:"));
-  if (start === -1) {
-    lines.push("Imports:", `    ${pinned}`);
-    return lines.join(eol) + eol;
-  }
-  let end = start + 1;
-  while (end < lines.length && /^[ \t]/.test(lines[end])) end++;
-  const last = end - 1;
-  if (last === start && lines[start].trim() !== "Imports:") {
-    lines[start] = lines[start].replace(/\s*$/, "") + `, ${pinned}`;
-  } else {
-    if (!lines[last].trimEnd().endsWith(",") && lines[last].trim() !== "Imports:") {
-      lines[last] = lines[last].trimEnd() + ",";
-    }
-    lines.splice(end, 0, `    ${pinned}`);
-  }
-  return lines.join(eol) + (trailing ? eol : "");
-}
-var MINIMAL_DESCRIPTION = (exact) => `Package: app
-Version: 0.0.1
-Imports:
-    shiny (== ${exact})
-`;
-function writeShinyPin(files, engine, exact) {
-  const name = PIN_FILE[engine];
-  const existing = files.find((f3) => f3.name === name);
-  const rewrite = engine === "python" ? pinRequirements : pinDescription;
+function writeShinyPin(files, exact) {
+  const existing = files.find((f3) => f3.name === PIN_FILE);
   if (!existing || existing.type !== "text") {
-    const content = engine === "python" ? `shiny==${exact}
-` : MINIMAL_DESCRIPTION(exact);
-    const without = files.filter((f3) => f3.name !== name);
-    return [...without, { name, content, type: "text" }];
+    const without = files.filter((f3) => f3.name !== PIN_FILE);
+    return [
+      ...without,
+      { name: PIN_FILE, content: `shiny==${exact}
+`, type: "text" }
+    ];
   }
   return files.map(
-    (f3) => f3 === existing ? { name, type: "text", content: rewrite(existing.content, exact) } : f3
+    (f3) => f3 === existing ? {
+      name: PIN_FILE,
+      type: "text",
+      content: pinRequirements(existing.content, exact)
+    } : f3
   );
 }
-function applyShinyVersionOption(files, engine, value, available) {
+function applyShinyVersionOption(files, value, available) {
   if (value === void 0) return { files, note: null };
   if (typeof value !== "string") {
     throw new Error(
@@ -34190,24 +34105,23 @@ function applyShinyVersionOption(files, engine, value, available) {
       )}.`
     );
   }
-  const existing = findShinySpec(files, engine);
+  const existing = findShinySpec(files);
   const unversioned = existing.kind === "clauses" && existing.clauses.length === 0;
   if (existing.kind !== "none" && !unversioned) {
     return {
       files,
-      note: `shiny-version "${value}" ignored: ${PIN_FILE[engine]} already pins shiny`
+      note: `shiny-version "${value}" ignored: ${PIN_FILE} already pins shiny`
     };
   }
   const probe = {
-    name: PIN_FILE[engine],
+    name: PIN_FILE,
     type: "text",
-    content: engine === "python" ? `shiny==${value}
-` : `Imports: shiny (== ${value})
+    content: `shiny==${value}
 `
   };
-  const resolved = resolveShinyVersion([probe], engine, available);
+  const resolved = resolveShinyVersion([probe], available);
   return {
-    files: writeShinyPin(files, engine, resolved.requested ?? resolved.exact),
+    files: writeShinyPin(files, resolved.requested ?? resolved.exact),
     note: resolved.requested === null ? resolved.note : null
   };
 }
@@ -34392,7 +34306,8 @@ function VersionPicker({ picker }) {
 function HeaderBar({
   headerBarCallbacks = null,
   appEngine,
-  shinyVersionPicker = null
+  shinyVersionPicker = null,
+  shinyVersionLabel = null
 }) {
   let loadButton = null;
   if (headerBarCallbacks?.loadLocalFiles) {
@@ -34514,7 +34429,10 @@ function HeaderBar({
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-        shinyVersionPicker ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(VersionPicker, { picker: shinyVersionPicker }) : null,
+        shinyVersionPicker ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(VersionPicker, { picker: shinyVersionPicker }) : shinyVersionLabel ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "shiny-version-label", children: [
+          "Shiny ",
+          shinyVersionLabel
+        ] }) : null,
         loadButton,
         saveButton,
         downloadButton,
@@ -35717,18 +35635,12 @@ var engineShinyMinors = {
 function engineShinyMinor(engine) {
   return engineShinyMinors[engine];
 }
-function engineIsVersionAware(engine) {
-  return engine === "python" || R_VERSIONS_AVAILABLE;
-}
-function unawareResolution(engine) {
-  const newest = newestBundled(bundledShinyVersions(engine));
-  return {
-    minor: newest.minor,
-    exact: newest.exact,
-    requested: null,
-    note: null
-  };
-}
+var R_RESOLUTION = {
+  minor: "",
+  exact: "",
+  requested: null,
+  note: null
+};
 function ensurePyodideProxyHandlePromise({
   proxyType,
   shiny,
@@ -35786,8 +35698,7 @@ function ensureWebRProxyHandlePromise({
       try {
         webRProxyHandle = await initWebR({
           stdout: terminalInterface.echo,
-          stderr: terminalInterface.error,
-          shinyMinor
+          stderr: terminalInterface.error
         });
         if (shiny) {
           webRProxyHandle = await initRShiny({ webRProxyHandle });
@@ -35831,9 +35742,9 @@ function startEngine(engine, shinyMinor, loadShiny) {
   }
   throw new Error(`Unrecognised Wasm engine: "${engine}".`);
 }
-function versionNoticeText(files, engine, resolvedMinor, engineMinor) {
+function versionNoticeText(files, resolvedMinor, engineMinor) {
   if (resolvedMinor === engineMinor) return null;
-  const spec = findShinySpec(files, engine);
+  const spec = findShinySpec(files);
   const pinned = spec.kind === "clauses" && spec.clauses.length > 0;
   return pinned ? `This app requests shiny ${resolvedMinor}; this page runs ${engineMinor}.` : `This app has no shiny pin and defaults to shiny ${resolvedMinor}; this page runs ${engineMinor}.`;
 }
@@ -35878,12 +35789,7 @@ function App({
   const engineStartRef = React12.useRef(engineStart);
   engineStartRef.current = engineStart;
   const [versionNotice, setVersionNotice] = React12.useState(
-    () => priorMinor === null ? null : versionNoticeText(
-      startFiles,
-      appEngine,
-      shinyVersion.minor,
-      priorMinor
-    )
+    () => priorMinor === null ? null : versionNoticeText(startFiles, shinyVersion.minor, priorMinor)
   );
   React12.useEffect(() => {
     appInstances[appEngine] += 1;
@@ -35904,7 +35810,7 @@ function App({
   const reportedVersionFor = React12.useRef(null);
   const pendingStartupNotes = React12.useRef(startupNotes);
   React12.useEffect(() => {
-    if (!engineIsVersionAware(appEngine)) return;
+    if (appEngine !== "python") return;
     if (!proxyHandle.ready) return;
     const actual = proxyHandle.shinyVersion;
     if (reportedVersionFor.current === actual) return;
@@ -35991,26 +35897,20 @@ function App({
         }
       ] : appCode;
       const current = viewerMethodsRef.current;
-      if (!engineIsVersionAware(appEngine)) {
+      if (appEngine !== "python") {
         if (current.ready) {
           if (waited) await current.stopApp();
           await current.runApp(files);
         }
         return;
       }
-      const resolved = resolveShinyVersion(
-        files,
-        appEngine,
-        bundledShinyVersions(appEngine)
-      );
+      const resolved = resolveShinyVersion(files, bundledShinyVersions());
       const forceRestart = forceRestartRef.current;
       forceRestartRef.current = false;
       const engineMinor = engineStartRef.current.shinyMinor;
       const mainThreadPyodide = appEngine === "python" && pyodideProxyType === "normal";
       if (resolved.minor === engineMinor && !forceRestart || appInstances[appEngine] > 1 || mainThreadPyodide && !restoresFilesFromHash) {
-        setVersionNotice(
-          versionNoticeText(files, appEngine, resolved.minor, engineMinor)
-        );
+        setVersionNotice(versionNoticeText(files, resolved.minor, engineMinor));
         const reported = startupResolutionRef.current;
         if (resolved.minor !== reported.minor || resolved.note !== reported.note || resolved.requested !== reported.requested) {
           reportedVersionFor.current = null;
@@ -36081,7 +35981,7 @@ function App({
   const onSelectVersion = React12.useCallback(
     async (exact) => {
       const files = editorMethods.getActiveFileContents ? editorMethods.getActiveFileContents() : currentFiles;
-      const pinned = writeShinyPin(files, appEngine, exact);
+      const pinned = writeShinyPin(files, exact);
       const engineFailed = loadStatusStore(appEngine).get().stage === "failed";
       if (engineFailed) forceRestartRef.current = true;
       setCurrentFiles(pinned);
@@ -36108,16 +36008,17 @@ function App({
       runAppWithVersion
     ]
   );
+  const shinyVersionLabel = appOptions.showVersionPicker && appEngine === "r" && proxyHandle.ready && proxyHandle.shinyVersion !== "" ? rShinyDisplayVersion(proxyHandle.shinyVersion) : null;
   const loadStatus = useLoadStatus(appEngine);
   const shinyVersionPicker = React12.useMemo(() => {
     if (!appOptions.showVersionPicker) return null;
-    if (!engineIsVersionAware(appEngine)) return null;
-    const available = bundledShinyVersions(appEngine);
+    if (appEngine !== "python") return null;
+    const available = bundledShinyVersions();
     const newest = newestBundled(available).exact;
     const options = Object.values(available).sort((a, b3) => compareVersions(b3, a)).map((exact) => ({
       exact,
       latest: exact === newest,
-      python: appEngine === "python" ? pythonVersionOf(minorOf(exact)) : void 0
+      python: pythonVersionOf(minorOf(exact))
     }));
     const starting = available[engineStart.shinyMinor] ?? newest;
     return {
@@ -36219,7 +36120,8 @@ function App({
         {
           headerBarCallbacks,
           appEngine,
-          shinyVersionPicker
+          shinyVersionPicker,
+          shinyVersionLabel
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
@@ -36288,7 +36190,8 @@ function App({
         {
           headerBarCallbacks,
           appEngine,
-          shinyVersionPicker
+          shinyVersionPicker,
+          shinyVersionLabel
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
@@ -36577,22 +36480,17 @@ function runApp(domTarget, mode, opts = {}, appEngine) {
         opts.showHeaderBar = hashParams.get("h") !== "0";
       }
       startFiles = startFiles.map(FCorFCJSONtoFC);
-      let shinyVersion = unawareResolution(appEngine);
+      let shinyVersion = R_RESOLUTION;
       let startupNotes = [];
-      if (engineIsVersionAware(appEngine)) {
+      if (appEngine === "python") {
         const applied = applyShinyVersionOption(
           startFiles,
-          appEngine,
           opts["shiny-version"],
-          bundledShinyVersions(appEngine)
+          bundledShinyVersions()
         );
         startFiles = applied.files;
         startupNotes = applied.note ? [applied.note] : [];
-        shinyVersion = resolveShinyVersion(
-          startFiles,
-          appEngine,
-          bundledShinyVersions(appEngine)
-        );
+        shinyVersion = resolveShinyVersion(startFiles, bundledShinyVersions());
       }
       const { ...appOpts } = opts;
       delete appOpts.allowCodeUrl;

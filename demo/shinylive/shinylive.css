@@ -1,4 +1,4 @@
-/* Shinylive 0.11.1
+/* Shinylive 0.11.2
 // Copyright 2026 Posit, PBC */
 /* src/Components/App.css */
 @font-face {
@@ -241,6 +241,10 @@ button:disabled {
 .HeaderBar .shiny-version-picker {
   display: inline-flex;
   align-items: center;
+  margin-right: 0.8rem;
+  font-size: 0.9rem;
+}
+.HeaderBar .shiny-version-label {
   margin-right: 0.8rem;
   font-size: 0.9rem;
 }

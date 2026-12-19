@@ -1,4 +1,4 @@
-// Shinylive 0.11.1
+// Shinylive 0.11.2
 // Copyright 2026 Posit, PBC
 import {
   Icon,
@@ -13,7 +13,7 @@ import {
   require_jsx_runtime,
   require_react,
   stringToUint8Array
-} from "./chunk-QCTNCRNG.js";
+} from "./chunk-HV5HGGTM.js";
 import {
   __commonJS,
   __esm,
@@ -23,7 +23,7 @@ import {
   __publicField,
   __toCommonJS,
   __toESM
-} from "./chunk-N3473ZOC.js";
+} from "./chunk-B4LDOJAW.js";
 
 // node_modules/events/events.js
 var require_events = __commonJS({
