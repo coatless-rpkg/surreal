@@ -10,14 +10,14 @@
 Source:
 [`DESCRIPTION`](https://github.com/coatless-rpkg/surreal/blob/main/DESCRIPTION)
 
-Balamuta J (2026). *surreal: Create Datasets with Hidden Images in
+Balamuta J (2027). *surreal: Create Datasets with Hidden Images in
 Residual Plots*. R package version 0.0.3.9000,
 <https://github.com/coatless-rpkg/surreal>.
 
     @Manual{,
       title = {surreal: Create Datasets with Hidden Images in Residual Plots},
       author = {James Joseph Balamuta},
-      year = {2026},
+      year = {2027},
       note = {R package version 0.0.3.9000},
       url = {https://github.com/coatless-rpkg/surreal},
     }
